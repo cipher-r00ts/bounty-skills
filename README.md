@@ -15,17 +15,28 @@ pipeline. Each skill is a directory with a `SKILL.md` frontmatter file plus its
 OpenCode loads skills from `.opencode/skills/` in a project and from
 `~/.config/opencode/skills/` globally.
 
-Project-local install (recommended — the command examples inside each skill use
-these paths):
+Clone the repo once, then symlink it into projects instead of copying it, so
+there is only one working copy to maintain:
 
 ```bash
-git clone <this-repo> your-project/.opencode/skills
+git clone <this-repo> ~/skills
+mkdir -p your-project/.opencode/skills
+cd your-project/.opencode/skills
+for src in "$HOME"/skills/*/; do
+  ln -sfn "$src" "$(basename "$src")"
+done
 ```
 
-Global install:
+On this machine `~/BugBounty/.opencode/skills` already contains those symlinks.
+
+Global install (symlink as well):
 
 ```bash
-git clone <this-repo> ~/.config/opencode/skills
+mkdir -p ~/.config/opencode/skills
+cd ~/.config/opencode/skills
+for src in "$HOME"/skills/*/; do
+  ln -sfn "$src" "$(basename "$src")"
+done
 ```
 
 When installed globally, the `.opencode/skills/<name>/...` paths in the skill
@@ -85,9 +96,10 @@ program-specific signup restrictions still take precedence.
 
 ## Notes on this copy
 
-This repo is maintained separately from the private hunting project it was
-extracted from, so a few files intentionally differ from that working copy.
-Users and agents installing these skills should know:
+This repo is the canonical working copy. The private hunting project keeps its
+`.opencode/skills/` entries as symlinks into this directory, so there is only
+one set of skill files to maintain. A few files intentionally differ from older
+copies of the skills:
 
 - The `registration` skill supports multiple accounts and roles per target for
   authorization testing; older copies limited this to one account per domain.
@@ -128,19 +140,16 @@ in-scope hosts.
 
 ## Layout and sync
 
-This repo is also used as a standalone working copy. To refresh it from the
-original project:
+This repo is the single working copy of the skills. The private hunting
+project's `.opencode/skills/` directory is one symlink per skill pointing back
+here:
 
 ```bash
-rsync -a --delete \
-  --exclude '.DS_Store' --exclude '__pycache__' --exclude '*.pyc' \
-  --exclude 'README.md' --exclude '.gitignore' \
-  ~/BugBounty/.opencode/skills/ ~/skills/
+ls -l ~/BugBounty/.opencode/skills
 ```
 
-That command is intentionally one-way. Review the diff before committing. The
-`README.md` and `.gitignore` excludes keep this repo's own files from being
-deleted, and bytecode is never copied.
+Editing a skill through either path changes the same files. Commit and push the
+change here once; there is nothing to copy into the project.
 
 `caido-mode/node_modules/` is ignored by git; reinstall with `npm install` in
 that folder.

@@ -21,7 +21,8 @@ a missed run still happens once when the machine returns.
 
 1. Runs `kb_check.py` and reads its JSON.
 2. Compares the KB against the `reviewed_against` revisions in
-   `skills.map.yaml`, including uncommitted changes.
+   `skills.map.yaml`, including uncommitted changes and new files in `inbox/`,
+   `raw/`, `wiki/`, `proposals/`, and `templates/`.
 3. Prints changed pages, affected skills/hooks, and checker problems.
 4. Stores its last hash in `~/.hermes/state/kb_tick.json` and stays silent when
    nothing actionable has changed.

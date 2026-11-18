@@ -31,7 +31,7 @@ Useful commands:
 ```bash
 python3 ~/skills/scripts/kb_tick.py --force            # print and update state
 python3 ~/skills/scripts/kb_tick.py --force --no-state # read-only digest
-python3 ~/skills/scripts/kb_tick.py --json             # detector state as JSON
+python3 ~/skills/scripts/kb_tick.py --json --no-state  # detector state as JSON
 hermes cron runs kb-daily-watch
 ls -lt ~/.hermes/cron/output/5eb1bbd814b3/ | head
 ```

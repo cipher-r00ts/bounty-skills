@@ -93,7 +93,8 @@ Use only when the operator has approved a proposal and set the target. Steps:
 1. Read `~/.hermes/state/kb_apply_target`. If no `PROP-<NNNN>` line exists,
    reply `No approved target.` and stop.
 2. Read that proposal. Its status must be `approved`. If not, stop.
-3. Confirm both repositories are clean. If not, stop and report the dirty files.
+3. Confirm both repositories are clean and `~/skills` is on `main` (or already
+   on `kb/<PROP-ID>`). If not, stop and report the dirty files or branch.
 4. Implement exactly the proposal in `~/skills`. Do not broaden scope.
 5. Create or switch to branch `kb/<PROP-ID>`.
 6. Update `skills.map.yaml` (including `reviewed_against` and `reviewed_on`),

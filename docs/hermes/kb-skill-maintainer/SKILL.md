@@ -95,8 +95,9 @@ Use only when the operator has approved a proposal and set the target. Steps:
 3. Confirm both repositories are clean. If not, stop and report the dirty files.
 4. Implement exactly the proposal in `~/skills`. Do not broaden scope.
 5. Create or switch to branch `kb/<PROP-ID>`.
-6. Update `skills.map.yaml`, the skill's `## Knowledge base` block if needed,
-   and at least one eval case under `~/skills/evals/cases/`.
+6. Update `skills.map.yaml` (including `reviewed_against` and `reviewed_on`),
+   the skill's `## Knowledge base` block if needed, and at least one eval case
+   under `~/skills/evals/cases/`.
 7. Run:
 
 ```bash

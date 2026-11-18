@@ -11,7 +11,8 @@ loop. The scheduler runs under the Hermes gateway.
 
 All three use `--workdir /home/cipher/knowledge-base` where relevant, so the
 vault's `AGENTS.md` is loaded. Only the apply job writes to `~/skills`, and only
-on a review branch.
+on a review branch. The two recurring jobs use a 1440-minute catch-up window so
+a missed run still happens once when the machine returns.
 
 ## Daily detector
 

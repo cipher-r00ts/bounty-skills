@@ -32,7 +32,7 @@ Useful commands:
 python3 ~/skills/scripts/kb_tick.py --force            # print and update state
 python3 ~/skills/scripts/kb_tick.py --force --no-state # read-only digest
 python3 ~/skills/scripts/kb_tick.py --json --no-state  # detector state as JSON
-hermes cron runs kb-daily-watch
+hermes cron runs 5eb1bbd814b3
 ls -lt ~/.hermes/cron/output/5eb1bbd814b3/ | head
 ```
 
@@ -56,10 +56,11 @@ If there are no changed pages and no checker errors, it replies with
 `KB proposal review: no action.`
 
 ```bash
-hermes cron pause kb-proposal-review
-hermes cron resume kb-proposal-review
-hermes cron run kb-proposal-review
-hermes cron runs kb-proposal-review
+hermes cron pause a865fc5e8220
+hermes cron resume a865fc5e8220
+hermes cron run a865fc5e8220
+hermes cron runs a865fc5e8220
+ls -lt ~/.hermes/cron/output/a865fc5e8220/ | head
 ```
 
 ## Manual apply
@@ -78,15 +79,25 @@ both worktrees to be clean, then implements it on a branch.
 3. Resume, run, and pause again:
 
    ```bash
-   hermes cron resume kb-apply-approved
-   hermes cron run kb-apply-approved
-   hermes cron pause kb-apply-approved
+   hermes cron resume 4aef183d661b
+   hermes cron run 4aef183d661b
+   hermes cron pause 4aef183d661b
    ```
 
 4. Review the branch named `kb/<PROP-ID>` in `~/skills`. The job commits but
    never pushes or merges.
 
 If the target file has no `PROP-` line, the job replies `No approved target.`
+
+## Adjusting
+
+The subcommands take the job ID, not the display name:
+
+```bash
+hermes cron edit 5eb1bbd814b3 --deliver telegram   # if you accept the privacy tradeoff
+hermes cron edit a865fc5e8220 --schedule "0 9 * * *"  # daily proposals if desired
+hermes cron list
+```
 
 ## Safety boundaries
 

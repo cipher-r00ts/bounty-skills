@@ -5,9 +5,12 @@ loop. The scheduler runs under the Hermes gateway.
 
 | Job | ID | Schedule | Mode | Output |
 |---|---|---|---|---|
-| `kb-daily-watch` | `5eb1bbd814b3` | daily 08:00 UTC | no-agent script | local |
-| `kb-proposal-review` | `a865fc5e8220` | Monday 09:00 UTC | agent, `kb-skill-maintainer` skill | local |
+| `kb-daily-watch` | `5eb1bbd814b3` | daily 00:00 IST | no-agent script | local |
+| `kb-proposal-review` | `a865fc5e8220` | Monday 00:00 IST | agent, `kb-skill-maintainer` skill | local |
 | `kb-apply-approved` | `4aef183d661b` | paused/manual | agent, `kb-skill-maintainer` skill | local |
+
+Both recurring jobs use `Asia/Kolkata`; `hermes cron list` shows the next run
+with a `+05:30` offset.
 
 All three use `--workdir /home/cipher/knowledge-base` where relevant, so the
 vault's `AGENTS.md` is loaded. Only the apply job writes to `~/skills`, and only
@@ -97,7 +100,7 @@ The subcommands take the job ID, not the display name:
 
 ```bash
 hermes cron edit 5eb1bbd814b3 --deliver telegram   # if you accept the privacy tradeoff
-hermes cron edit a865fc5e8220 --schedule "0 9 * * *"  # daily proposals if desired
+hermes cron edit a865fc5e8220 --schedule "0 0 * * *"  # daily proposals if desired
 hermes cron list
 ```
 

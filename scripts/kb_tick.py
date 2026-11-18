@@ -35,7 +35,7 @@ CHECKER = SKILLS_ROOT / "scripts" / "kb_check.py"
 STATE_DIR = Path.home() / ".hermes" / "state"
 STATE_PATH = STATE_DIR / "kb_tick.json"
 LOCK_PATH = STATE_DIR / "kb_tick.lock"
-TRACKED_PREFIXES = ("wiki/", "proposals/", "templates/", "raw/")
+TRACKED_PREFIXES = ("wiki/", "proposals/", "templates/", "raw/", "inbox/")
 TRACKED_ROOT_FILES = {"AGENTS.md", "HOME.md", "SETUP.md"}
 
 

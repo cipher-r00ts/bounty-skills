@@ -202,6 +202,14 @@ def main() -> int:
         hooks = entry.get("hooks") or []
         eval_ids = entry.get("evals") or []
         reviewed = entry.get("reviewed_against")
+        report["skills"][skill_name].update(
+            {
+                "pages": pages,
+                "hooks": hooks,
+                "evals": eval_ids,
+                "reviewed_against": reviewed,
+            }
+        )
 
         if not pages:
             skill_errors.append(f"{skill_name}: no pages")

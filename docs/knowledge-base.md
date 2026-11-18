@@ -24,11 +24,15 @@ procedure and tooling. Do not copy pages into skills.
 
 | When | Do |
 |---|---|
-| Daily | Ingest sources and update KB pages/hooks. Do not edit skills. |
-| Weekly | Run `kb_check.py`; group changed hooks by skill; open or refresh proposals; batch approved skill edits. |
+| Daily | Ingest sources and update KB pages/hooks. `kb-daily-watch` reports drift; it does not edit skills. |
+| Weekly | `kb-proposal-review` groups changed hooks by skill and opens or refreshes proposals. |
+| On approval | Set `kb_apply_target`, then run `kb-apply-approved`; it patches one proposal on a review branch. |
 | Monthly | Run the eval cases; prune or merge skills; review unimplemented and stale hooks. |
 | During a hunt | Freeze skill edits. Record failures and surprises as cases or open questions. |
 | After a hunt | Distill lessons into the KB; promote only repeated, sourced rules. |
+
+The Hermes job IDs, schedules, and safety boundaries are in
+[hermes-cron.md](hermes-cron.md).
 
 ## Promotion rule
 

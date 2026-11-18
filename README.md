@@ -115,8 +115,9 @@ python3 scripts/kb_check.py --json
 ```
 
 See [docs/knowledge-base.md](docs/knowledge-base.md) for the operating rhythm
-and the rule for creating a new skill. The vault must not name or store skills;
-the manifest lives here.
+and the rule for creating a new skill. The scheduled Hermes jobs are documented
+in [docs/hermes-cron.md](docs/hermes-cron.md). The vault must not name or store
+skills; the manifest lives here.
 
 ## Notes on this copy
 

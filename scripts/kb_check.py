@@ -16,15 +16,64 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-try:
-    import yaml
-except ImportError:  # pragma: no cover - environment guard
-    sys.stderr.write("error: PyYAML is required (python3 -m pip install pyyaml)\n")
+
+def _reexec_with_yaml() -> None:
+    """Run the checker under a Python that has PyYAML, whatever invoked it."""
+    if os.environ.get("_KB_CHECK_YAML") == "1":
+        return
+    try:
+        import yaml  # noqa: F401
+        return
+    except ImportError:
+        pass
+
+    candidates: list[str] = []
+    explicit = os.environ.get("KB_CHECK_PYTHON")
+    if explicit:
+        candidates.append(explicit)
+    candidates.extend(
+        [
+            "/usr/bin/python3",
+            "/usr/local/bin/python3",
+            shutil.which("python3") or "",
+            sys.executable,
+        ]
+    )
+
+    seen = set()
+    for candidate in candidates:
+        if not candidate or candidate in seen:
+            continue
+        seen.add(candidate)
+        try:
+            probe = subprocess.run(
+                [candidate, "-c", "import yaml"],
+                check=False,
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        if probe.returncode == 0:
+            os.environ["_KB_CHECK_YAML"] = "1"
+            os.execv(candidate, [candidate, os.path.abspath(__file__), *sys.argv[1:]])
+
+    sys.stderr.write(
+        "error: PyYAML is required; no candidate Python could import yaml "
+        "(set KB_CHECK_PYTHON to one that can)\n"
+    )
     raise SystemExit(2)
+
+
+_reexec_with_yaml()
+
+import yaml  # noqa: E402
 
 SKILLS_ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = SKILLS_ROOT / "skills.map.yaml"

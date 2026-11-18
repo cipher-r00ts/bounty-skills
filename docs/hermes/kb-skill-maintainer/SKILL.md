@@ -55,7 +55,7 @@ tooling, and the `skills.map.yaml` lockfile. Hooks are the interface.
 Read-only. Run:
 
 ```bash
-python3 ~/skills/scripts/kb_tick.py --force
+python3 ~/skills/scripts/kb_tick.py --force --no-state
 python3 ~/skills/scripts/kb_check.py
 ```
 

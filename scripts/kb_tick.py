@@ -214,6 +214,7 @@ def main() -> int:
     parser.add_argument("--python", default=os.environ.get("KB_CHECK_PYTHON"), help="Python with PyYAML for the checker (auto-detected if omitted)")
     parser.add_argument("--monitor", action="store_true", help="stable output for Hermes monitor mode")
     parser.add_argument("--force", action="store_true", help="print even when the state is unchanged")
+    parser.add_argument("--no-state", action="store_true", help="do not read or write the detector state file")
     parser.add_argument("--json", action="store_true", help="emit the detector result as JSON")
     args = parser.parse_args()
 
@@ -253,7 +254,7 @@ def main() -> int:
             digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
 
         previous: dict = {}
-        if STATE_PATH.is_file():
+        if not args.no_state and STATE_PATH.is_file():
             try:
                 previous = json.loads(STATE_PATH.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
@@ -269,7 +270,8 @@ def main() -> int:
             "warnings": report.get("warnings") or [],
             "last_output": text,
         }
-        STATE_PATH.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        if not args.no_state:
+            STATE_PATH.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
         if args.json:
             print(json.dumps(state, indent=2, sort_keys=True))
@@ -278,7 +280,7 @@ def main() -> int:
         if not text:
             return 0
 
-        if previous.get("last_hash") == digest and not args.force and not args.monitor:
+        if not args.no_state and previous.get("last_hash") == digest and not args.force and not args.monitor:
             return 0
 
         sys.stdout.write(text)

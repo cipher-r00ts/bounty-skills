@@ -71,11 +71,14 @@ without `--scope*` reuses it instead of re-reading the database.
 Wildcard or apex domain:
 
 ```bash
-.opencode/skills/recon-wildcard/scripts/enum.sh --target <target> --domain <domain>
+.opencode/skills/recon-wildcard/scripts/enum.sh \
+  --target <target> --domain <domain> --csp
 ```
 
 This streams each source through httpx as soon as its diff lands. It is
-resumable: `state/<domain>/seen.txt` prevents duplicate work.
+resumable: `state/<domain>/seen.txt` prevents duplicate work. `--csp` adds a
+post-enumeration pass that fetches CSP headers from the live hosts and pushes
+new in-scope names back into httpx with source tag `csp`.
 
 Single host, full workflow (map, JS, ffuf, params, tech checks, report):
 

@@ -61,7 +61,7 @@ Restart OpenCode after installing so it rescans skill directories.
 | `bug-bounty-report` | Package demonstrated findings with reproducible evidence and limitations |
 | `bug-bounty-verify` | Independently reproduce a frozen packet with fresh evidence and controls |
 | `recon` | Dispatcher: runs recon for a hackbot target from recorded scope, writes reports |
-| `recon-wildcard` | Subdomain enumeration for wildcard/apex scope, per-source diffs, httpx |
+| `recon-wildcard` | Subdomain enumeration for wildcard/apex scope, per-source diffs, CSP expansion, httpx |
 | `recon-single-host` | Host-level recon for one exact host: DNS, TLS, headers, CSP/JS asset discovery, well-known |
 | `recon-single-domain` | Full post-triage workflow for one domain, composes the other skills |
 | `httpx-triage` | Prioritize httpx output, registration-open and portal queues |

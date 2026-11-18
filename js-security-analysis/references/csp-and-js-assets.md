@@ -61,6 +61,27 @@ python3 .opencode/skills/js-security-analysis/scripts/extract_hosts.py \
   --root targets/<target>/artifacts/recon/js --domain example.com
 ```
 
+## As a wildcard subdomain source
+
+For wildcard recon, do not extract CSP host-by-host by hand. The wildcard skill
+has a pass that turns CSP into a normal enumeration source:
+
+```bash
+.opencode/skills/recon-wildcard/scripts/csp-expand.sh \
+  --target <target> --domain <root>
+
+# or as part of enumeration, before triage:
+.opencode/skills/recon-wildcard/scripts/enum.sh \
+  --target <target> --domain <root> --csp --triage
+```
+
+`csp-expand.sh` reads the live httpx list, fetches response headers with a
+bounded timeout and thread count, extracts in-scope CSP hosts, diffs them
+against `state/<root>/seen.txt`, writes a `csp` batch, updates the merged
+passive list, and pushes only the new names into httpx with tag `csp`. The new
+hosts then flow into triage and the browser pass. Third-party CSP hosts go to
+`passive/<root>/csp-thirdparty.txt` and are not tested.
+
 ## High-value follow-up
 
 For every new **in-scope** host:

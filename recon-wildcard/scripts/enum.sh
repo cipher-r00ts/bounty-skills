@@ -10,9 +10,13 @@
 #   enum.sh --target 3hk --domain three.com.hk
 #   enum.sh --target 3hk --domain simworld.net --include-apex --with-crtsh
 #
-# Options: --tools a,b,c --with-crtsh --include-apex --no-http
+# Options: --tools a,b,c --with-crtsh --include-apex --no-http --csp
 #          --rate 200 --threads 100 --timeout 10 --source-timeout 900
 #          --triage [--browse-limit 60] [--regprobe-limit 100]
+#
+# --csp adds a post-enumeration CSP expansion: it fetches response headers for
+# the live hosts, extracts CSP-named hosts, and pushes only new in-scope names
+# back into httpx with source tag "csp".
 #
 # --triage runs the full priority pipeline after enumeration: triage, a real
 # browser pass over the top candidates, the registration probe, re-triage, and
@@ -30,7 +34,7 @@ SELF_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 source "$SELF_DIR/../../recon/scripts/lib.sh"
 
 TARGET="" DOMAIN="" TOOLS="subfaster,subfinder,assetfinder,github"
-WITH_CRTSH=0 INCLUDE_APEX=0 HTTP=1 RATE=200 THREADS=100 TIMEOUT=10 SOURCE_TIMEOUT=900
+WITH_CRTSH=0 INCLUDE_APEX=0 HTTP=1 CSP=0 RATE=200 THREADS=100 TIMEOUT=10 SOURCE_TIMEOUT=900
 TRIAGE=0 BROWSE_LIMIT=60 REGPROBE_LIMIT=100
 
 while (( $# )); do
@@ -41,6 +45,7 @@ while (( $# )); do
     --with-crtsh)   WITH_CRTSH=1; shift ;;
     --include-apex) INCLUDE_APEX=1; shift ;;
     --no-http)      HTTP=0; shift ;;
+    --csp)          CSP=1; shift ;;
     --rate)         RATE="${2:-}"; shift 2 ;;
     --threads)      THREADS="${2:-}"; shift 2 ;;
     --timeout)      TIMEOUT="${2:-}"; shift 2 ;;
@@ -172,6 +177,17 @@ done
 
 # Final merged passive list (all sources, deduplicated).
 cp "$SEEN" "$DIR/passive/$D.txt"
+
+if (( CSP )); then
+  if (( HTTP )); then
+    CSP_THREADS=$(( THREADS > 10 ? 10 : THREADS ))
+    "$SELF_DIR/csp-expand.sh" --target "$TARGET" --domain "$D" \
+      --rate "$RATE" --threads "$CSP_THREADS" --timeout "$TIMEOUT" \
+      || recon_warn "CSP expansion failed"
+  else
+    recon_warn "--csp skipped because --no-http was set"
+  fi
+fi
 
 recon_log "done: $(grep -c '' "$SEEN" || true) unique in-scope hosts for $D"
 recon_log "merged: $DIR/passive/$D.txt"

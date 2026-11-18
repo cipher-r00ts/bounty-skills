@@ -60,7 +60,7 @@ build custom wordlists.
 Browser capture via `agent-browser` through Caido, first-party only
 (`--same-site-only`), capped with `--js-max` (default 80). Then
 `extract_hosts.py` writes in-scope and third-party hosts. Parse the host map's
-CSP headers as a second inventory:
+CSP headers as a second subdomain source:
 
 ```bash
 python3 .opencode/skills/js-security-analysis/scripts/extract_csp_hosts.py \

@@ -55,10 +55,10 @@ Start with the draft, then add the interpretation the script cannot do:
   admin paths are often listed there.
 - In the JS bundles, prioritise absolute hosts (internal APIs, staging
   backends) and paths containing `admin`, `internal`, `v2`, `graphql`.
-- Parse CSP as a second asset inventory, not just a header-presence check. Pull
-  hosts from `script-src`, `connect-src`, `img-src`, `frame-src`, and the other
-  fetch directives, then compare them with the JS-derived hosts and the known
-  scope. A `zone-cdn`-style asset host can expose forgotten management surfaces;
+- Parse CSP as a subdomain source, not just a header-presence check. Pull hosts
+  from `script-src`, `connect-src`, `img-src`, `frame-src`, and the other fetch
+  directives, then compare them with the JS-derived hosts and the known scope.
+  A `zone-cdn`-style asset host can expose forgotten management surfaces;
   a public example is JS on `tesla.com` referencing `zone-cdn.tesla.net`, whose
   Spring Actuator heapdump leaked AWS credentials.
 

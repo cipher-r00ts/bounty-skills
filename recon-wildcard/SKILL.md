@@ -1,11 +1,11 @@
 ---
 name: Wildcard Subdomain Recon
 description: >
-  Enumerate subdomains for a wildcard or apex scope entry and stream each source's new hosts into httpx
-  immediately. Use when the scope contains *.example.com, a bare apex domain, or when the user asks to
-  "enumerate subdomains", "run the subdomain pipeline", "find all subdomains", or "recon the wildcard".
-  Produces per-source diffs, live HTTP metadata, a real browser pass over the apps, and the target-root
-  priority report.
+  Enumerate subdomains for a wildcard or apex scope entry, including CSP-header expansion, and stream each
+  source's new hosts into httpx immediately. Use when the scope contains *.example.com, a bare apex domain,
+  or when the user asks to "enumerate subdomains", "run the subdomain pipeline", "find all subdomains", or
+  "recon the wildcard". Produces per-source diffs, live HTTP metadata, a real browser pass over the apps,
+  and the target-root priority report.
 ---
 
 # Wildcard subdomain recon
@@ -33,6 +33,10 @@ Options that matter:
 - `--triage` — after enumeration, run the full priority pipeline: triage, a
   browser pass over the top candidates, the registration probe, re-triage, and
   the target-root report. Needs `agent-browser`.
+- `--csp` — after passive enumeration, fetch response headers for the live
+  hosts, extract hosts named by `Content-Security-Policy`, and push only new
+  in-scope names back into httpx with source tag `csp`. This is a subdomain
+  source, not just a header check.
 - `--browse-limit 60` / `--regprobe-limit 100` — cap the two active stages in
   `--triage`; they are the only part of this skill that sends real traffic.
 
@@ -40,6 +44,10 @@ The source order is not arbitrary. `subfaster` is the fastest and gets httpx
 started earliest; `subfinder` widens coverage; `assetfinder` is a cheap
 third opinion; `github-subdomains` is noisy (expect duplicates) but regularly
 finds names the passive DNS sources never see.
+
+`--csp` adds a different kind of source: it runs after the passive list exists,
+reads the live hosts, and turns their CSP headers into new in-scope names. It
+is not a DNS source, so it cannot run before the first live hosts are known.
 
 ## What happens to each source
 
@@ -64,8 +72,10 @@ precisely because the fast source has already fed httpx by then.
 - `state/<root>/summary.tsv` — per-source raw and new counts
 - `triage/browser.tsv` — what the browser saw, once the browser pass has run
 
-Report the yield per source in the chat summary: it tells the user which
-source is actually earning its runtime for this program.
+Report the yield per source in the chat summary, including the `csp` row when
+`--csp` ran: it tells the user which source is actually earning its runtime for
+this program. CSP is often the highest-yield late source when the app returns a
+policy naming asset or API hosts.
 
 ## After enumeration
 
@@ -73,16 +83,20 @@ The useful output is a priority report, and it is built from what the apps
 actually do, not only from httpx headers:
 
 ```bash
-# 1. initial ranking (no traffic)
+# 1. expand from CSP on the live hosts (skip if enum.sh ran with --csp)
+.opencode/skills/recon-wildcard/scripts/csp-expand.sh \
+  --target <target> --domain <root>
+
+# 2. initial ranking (no traffic)
 .opencode/skills/httpx-triage/scripts/triage.sh --target <target>
 
-# 2. browse the real apps, through Caido by default
+# 3. browse the real apps, through Caido by default
 .opencode/skills/recon-wildcard/scripts/browser-probe.sh --target <target>
 
-# 3. registration probe on the top hosts
+# 4. registration probe on the top hosts
 .opencode/skills/httpx-triage/scripts/regprobe.sh --target <target> --limit 100
 
-# 4. merge browser + registration evidence and write the report
+# 5. merge browser + registration evidence and write the report
 .opencode/skills/httpx-triage/scripts/triage.sh  --target <target>
 .opencode/skills/httpx-triage/scripts/report.sh  --target <target>
 ```
@@ -96,7 +110,8 @@ JavaScript runs.
 Or run all of it in one command:
 
 ```bash
-.opencode/skills/recon-wildcard/scripts/enum.sh --target <target> --domain <root> --triage
+.opencode/skills/recon-wildcard/scripts/enum.sh \
+  --target <target> --domain <root> --csp --triage
 ```
 
 The result is `targets/<target>/PRIORITY.md`: one report when the scope is
@@ -108,29 +123,59 @@ Browser prerequisites: `npm install -g agent-browser && agent-browser install`.
 On this box Chrome also needs the local lib wrapper, which `browser-probe.sh`
 detects automatically.
 
-## CSP and JS asset pass
+## CSP expansion — a subdomain source
 
-Passive DNS sources cannot see hosts that only the application names. After the
-browser pass, run the JS/CSP extraction on the top apps and feed new in-scope
-hosts back into the pipeline. These commands assume `js-acquire` has produced a
-run root for the host; if it has not, run `js-acquire` first.
+Passive DNS sources cannot see hosts that only the application names. CSP is a
+first-class subdomain source: the live hosts already discovered often return a
+policy naming asset, API, report, and CDN hosts that never appeared in DNS,
+certificate transparency, or wordlists.
+
+Run it as part of enumeration:
 
 ```bash
-python3 .opencode/skills/js-security-analysis/scripts/extract_csp_hosts.py \
-  --root targets/<target>/artifacts/recon/js \
-  --headers targets/<target>/artifacts/recon/hosts/<host>/headers.txt \
-  --domain <root>
+.opencode/skills/recon-wildcard/scripts/enum.sh \
+  --target <target> --domain <root> --csp
+```
 
+Or as a standalone pass over the current live list:
+
+```bash
+.opencode/skills/recon-wildcard/scripts/csp-expand.sh \
+  --target <target> --domain <root>
+```
+
+What it does:
+
+1. Reads live hosts from `live/httpx.jsonl` (then `live/httpx.txt`, then
+   `passive/<root>.txt`).
+2. Fetches response headers with a bounded timeout and thread count.
+3. Extracts hosts from every CSP directive, including `script-src`,
+   `connect-src`, `img-src`, `frame-src`, and reporting endpoints.
+4. Diffs the in-scope names against `state/<root>/seen.txt`.
+5. Writes `state/<root>/batches/<n>-csp.new.txt`, updates `seen.txt` and
+   `summary.tsv`, and pushes only the new names into httpx with tag `csp`.
+6. Writes third-party CSP hosts to `passive/<root>/csp-thirdparty.txt` for
+   manual review. They are not tested.
+
+The new hosts then flow into triage and the browser pass like any other source.
+A public example is JS on `tesla.com` referencing `zone-cdn.tesla.net`, whose
+Spring Actuator heapdump leaked AWS credentials. In-scope names are recon
+targets; third-party names are leads only, reportable only with demonstrated
+impact on an in-scope asset.
+
+## JavaScript asset pass
+
+After the browser pass, mine the JS corpus for hosts the CSP header did not
+name. This assumes `js-acquire` has produced a run root for the host; if it has
+not, run `js-acquire` first.
+
+```bash
 python3 .opencode/skills/js-security-analysis/scripts/extract_hosts.py \
   --root targets/<target>/artifacts/recon/js --domain <root>
 ```
 
-This is how CSP directives and JS bundles reveal asset/CDN domains, staging
-backends, and other overlooked hosts. A public example is JS on `tesla.com`
-referencing `zone-cdn.tesla.net`, whose Spring Actuator heapdump leaked AWS
-credentials. Treat every discovered host as a lead: in-scope names go to
-`recon-single-host`; third-party names are not tested and are reported only
-with demonstrated impact on an in-scope asset.
+New in-scope names go back into `recon-single-host`; third-party names are not
+tested and are reported only with demonstrated impact on an in-scope asset.
 
 ## Notes and limits
 

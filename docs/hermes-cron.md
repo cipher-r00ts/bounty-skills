@@ -12,6 +12,17 @@ loop. The scheduler runs under the Hermes gateway.
 Both recurring jobs use `Asia/Kolkata`; `hermes cron list` shows the next run
 with a `+05:30` offset.
 
+## Approval gates
+
+There are two human gates; neither is automatic.
+
+1. **Proposal approval.** The weekly job creates proposals with
+   `status: draft`. The operator reviews the proposal in Obsidian and changes it
+   to `status: approved`. Nothing is applied while it is draft.
+2. **Merge approval.** The apply job implements an approved proposal on
+   `kb/<PROP-ID>`, runs the checker, and commits. It never pushes or merges. The
+   operator reviews the branch diff and merges it.
+
 All three use `--workdir /home/cipher/knowledge-base` where relevant, so the
 vault's `AGENTS.md` is loaded. Only the apply job writes to `~/skills`, and only
 on a review branch. The two recurring jobs use a 1440-minute catch-up window so

@@ -67,7 +67,8 @@ ls -lt ~/.hermes/cron/output/a865fc5e8220/ | head
 
 `kb-apply-approved` is paused by design. It picks exactly one proposal from
 `~/.hermes/state/kb_apply_target`, requires the proposal to be `approved` and
-both worktrees to be clean, then implements it on a branch.
+both worktrees to be clean, requires `~/skills` to be on `main` (or already on
+`kb/<PROP-ID>`), then implements it on a branch.
 
 1. Set the proposal status to `approved` in the KB.
 2. Put its ID on its own line in `~/.hermes/state/kb_apply_target`:

@@ -153,6 +153,7 @@ oversized parts. Fix failures before you call the run finished.
 Finally summarise for the user, without tables:
 
 - scope items processed and hosts discovered
+- CSP/JS-only hosts discovered and whether they entered the live queue
 - tier counts and the registration-open hosts (manual queue)
 - portal hosts handed to agent recon
 - what the browser pass changed versus the httpx-only ranking

@@ -43,8 +43,9 @@ tooling, and the `skills.map.yaml` lockfile. Hooks are the interface.
   an eval. Otherwise update a reference or leave it on the page.
 - **Never reuse or redefine a hook ID.** A changed meaning gets a new ID; the old
   one is marked superseded.
-- **One writer.** If either repository has uncommitted changes that are not part
-  of the current task, stop and report. Do not overwrite user work.
+- **One writer.** In apply mode, both worktrees must be clean. In proposal
+  mode, uncommitted KB changes are the input; do not require the KB to be clean,
+  and never touch `~/skills`. Do not overwrite user work in either mode.
 - **Respect scope.** The KB is not authorization; `scope.txt` and Hackbot remain
   authoritative.
 
@@ -136,7 +137,7 @@ Keep the final message short and factual:
 
 - The checker reports structural errors.
 - A cited hook or page is missing.
-- The KB or skills worktree has user changes.
+- Apply mode: the KB or skills worktree has user changes.
 - A proposal would copy target-private material or a secret.
 - The requested change would redefine a hook ID.
 - The proposal is not `approved` in apply mode.

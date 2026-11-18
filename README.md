@@ -62,13 +62,13 @@ Restart OpenCode after installing so it rescans skill directories.
 | `bug-bounty-verify` | Independently reproduce a frozen packet with fresh evidence and controls |
 | `recon` | Dispatcher: runs recon for a hackbot target from recorded scope, writes reports |
 | `recon-wildcard` | Subdomain enumeration for wildcard/apex scope, per-source diffs, httpx |
-| `recon-single-host` | Host-level recon for one exact host: DNS, TLS, headers, well-known, JS |
+| `recon-single-host` | Host-level recon for one exact host: DNS, TLS, headers, CSP/JS asset discovery, well-known |
 | `recon-single-domain` | Full post-triage workflow for one domain, composes the other skills |
 | `httpx-triage` | Prioritize httpx output, registration-open and portal queues |
 | `recon-portal` | Bounded, non-destructive testing of admin/portal panels |
 | `registration` | Register and verify multiple test accounts, roles, and peers via Gmail alias and OTP |
 | `js-acquire` | Collect JS: browser, inline, lazy bundles, sourcemaps, Wayback URLs |
-| `js-security-analysis` | Analyze a JS corpus: gadgets, routes, APIs, secrets, hosts |
+| `js-security-analysis` | Analyze a JS corpus: gadgets, routes, APIs, secrets, hosts, CSP/JS-derived assets |
 | `js-wayback-diff` | Historical JS timeline and diffs against current bundles |
 | `caido-mode` | Caido SDK CLI: HTTPQL history search, proxied curl, replay, collections |
 | `unlazy` | Completion discipline: acceptance gates, Depth Tree, evidence checks |

@@ -96,6 +96,12 @@ Passive map only:
 .opencode/skills/recon-single-host/scripts/host-recon.sh --target <target> --host <host>
 ```
 
+CSP and JavaScript are asset sources too. After the browser pass, run
+`extract_csp_hosts.py` and `extract_hosts.py` on the top apps. New in-scope
+hosts go back into the queue; third-party or out-of-scope hosts are leads only.
+The detailed checklist is in
+`.opencode/skills/js-security-analysis/references/csp-and-js-assets.md`.
+
 ## Step 3 — triage, browse, report
 
 ```bash

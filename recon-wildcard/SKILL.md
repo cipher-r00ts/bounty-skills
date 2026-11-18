@@ -108,6 +108,30 @@ Browser prerequisites: `npm install -g agent-browser && agent-browser install`.
 On this box Chrome also needs the local lib wrapper, which `browser-probe.sh`
 detects automatically.
 
+## CSP and JS asset pass
+
+Passive DNS sources cannot see hosts that only the application names. After the
+browser pass, run the JS/CSP extraction on the top apps and feed new in-scope
+hosts back into the pipeline. These commands assume `js-acquire` has produced a
+run root for the host; if it has not, run `js-acquire` first.
+
+```bash
+python3 .opencode/skills/js-security-analysis/scripts/extract_csp_hosts.py \
+  --root targets/<target>/artifacts/recon/js \
+  --headers targets/<target>/artifacts/recon/hosts/<host>/headers.txt \
+  --domain <root>
+
+python3 .opencode/skills/js-security-analysis/scripts/extract_hosts.py \
+  --root targets/<target>/artifacts/recon/js --domain <root>
+```
+
+This is how CSP directives and JS bundles reveal asset/CDN domains, staging
+backends, and other overlooked hosts. A public example is JS on `tesla.com`
+referencing `zone-cdn.tesla.net`, whose Spring Actuator heapdump leaked AWS
+credentials. Treat every discovered host as a lead: in-scope names go to
+`recon-single-host`; third-party names are not tested and are reported only
+with demonstrated impact on an in-scope asset.
+
 ## Notes and limits
 
 - The scripts never brute-force names; they are passive only.

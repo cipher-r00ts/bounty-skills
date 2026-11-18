@@ -2,8 +2,9 @@
 name: js-security-analysis
 description: >
   Analyze an acquired JavaScript corpus for security-relevant behaviour: DOM gadgets, routes, API calls,
-  secrets, libraries, subdomains, and ready-to-fire HTTP requests. Use when a JS file, URL, inline script,
-  or js-acquire run root is provided and the user asks to analyze, review, audit, deobfuscate, or mine it.
+  secrets, libraries, CSP/JS-derived hosts and subdomains, and ready-to-fire HTTP requests. Use when a JS
+  file, URL, inline script, or js-acquire run root is provided and the user asks to analyze, review,
+  audit, deobfuscate, or mine it.
 ---
 
 # JavaScript security analysis
@@ -40,6 +41,9 @@ or directory can also be analyzed; create a run root and record provenance in
 │   ├── subdomains.txt
 │   ├── subdomains-scope.txt
 │   ├── subdomains-thirdparty.txt
+│   ├── csp-hosts.jsonl
+│   ├── csp-hosts-scope.txt
+│   ├── csp-hosts-thirdparty.txt
 │   ├── requests/               ready-to-fire raw HTTP + collection.http
 │   ├── historical.jsonl        from js-wayback-diff
 │   ├── secrets.jsonl
@@ -66,6 +70,7 @@ and write `GATES.md` first so the run cannot be reported done at 30%.
 - [ ] <file> - libraries and framework | artifact: findings/libraries.md | log: logs/library.log
 - [ ] <file> - secrets | artifact: findings/secrets.jsonl | log: logs/secrets.log
 - [ ] cross-file hosts and subdomains | artifact: findings/hosts.jsonl | log: logs/hosts.log
+- [ ] cross-file CSP hosts and meta tags | artifact: findings/csp-hosts.jsonl | log: logs/csp.log
 - [ ] cross-file ready-to-fire requests | artifact: findings/requests/ | log: logs/requests.log
 - [ ] cross-file feature map | artifact: findings/feature-map.md | log: logs/feature-map.log
 - [ ] cross-file site summary | artifact: analysis/site-summary.md | log: logs/site-summary.log
@@ -121,9 +126,12 @@ Example:
 {"method":"GET","path":"/api/orders/{orderId}","host":"app.example.com","evidence":"external/app.js:1234","auth":"session cookie","body":""}
 ```
 
-## Step 6 — hosts and subdomains from JS
+## Step 6 — hosts and subdomains from JS and CSP
 
-This is the check the original analysis skill was missing. Run:
+CSP headers and JavaScript are two independent inventories of the target's
+asset graph. Do both; one often names hosts the other misses.
+
+Run the JS extractor:
 
 ```bash
 python3 .opencode/skills/js-security-analysis/scripts/extract_hosts.py \
@@ -140,9 +148,37 @@ literals, then writes:
 - `findings/subdomains-thirdparty.txt` — everything else, for takeover and
   dependency review
 
-Feed new in-scope names back into `recon-wildcard` / `recon-single-host`. Mark
-subdomain-takeover candidates only when a CNAME or provider error actually
-matches; a hostname in a JS file is a lead, not a finding.
+Then parse CSP headers and `<meta http-equiv="Content-Security-Policy">` tags:
+
+```bash
+python3 .opencode/skills/js-security-analysis/scripts/extract_csp_hosts.py \
+  --root targets/<target>/artifacts/recon/js \
+  --headers targets/<target>/artifacts/recon/hosts/<host>/headers.txt \
+  --domain example.com
+```
+
+It keeps host sources from `script-src`, `connect-src`, `img-src`, `frame-src`,
+`default-src`, and the other fetch directives; ignores `'self'`, nonces,
+hashes, and `data:`/`blob:`; and writes `findings/csp-hosts.jsonl`,
+`csp-hosts-scope.txt`, `csp-hosts-thirdparty.txt`, and `logs/csp.log`. Repeat
+`--headers` for each host whose CSP you captured; the source label keeps them
+distinct.
+
+CSP/JS-derived hosts are leads, not authorization. Feed new **in-scope** names
+to `recon-wildcard` / `recon-single-host`. For third-party names, do not send
+traffic; record the dependency or takeover lead and report only with a
+demonstrated impact on an in-scope asset.
+
+Public example worth recognising: JavaScript on `tesla.com` referenced
+`zone-cdn.tesla.net`, which exposed Spring Boot Actuator endpoints; a heapdump
+at `/actuator/heapdump` leaked sensitive material including AWS credentials.
+Use it as a pattern (`CSP/JS -> overlooked asset host -> management surface`),
+not as a target instruction. Never auto-download a heapdump; it is large and may
+contain credentials or session material. Full checklist:
+`references/csp-and-js-assets.md`.
+
+Mark subdomain-takeover candidates only when a CNAME or provider error actually
+matches; a hostname in a JS file is not a finding.
 
 ## Step 7 — ready-to-fire HTTP requests
 

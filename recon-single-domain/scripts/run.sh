@@ -139,7 +139,7 @@ if (( JS )); then
   JSRUN="$RUN/js"
   say "js: browser capture"
   if (( DRY )); then
-    printf 'DRY: js-acquire init + collect-browser + extract_hosts for %s\n' "$URL"
+    printf 'DRY: js-acquire init + collect-browser + extract_hosts + extract_csp_hosts for %s\n' "$URL"
   else
     [[ -f "$JSRUN/checklist.md" ]] || "$SELF_DIR/../../js-acquire/scripts/init-run.sh" --root "$JSRUN" >/dev/null
     "$SELF_DIR/../../js-acquire/scripts/collect-browser.sh" --root "$JSRUN" --url "$URL/" \
@@ -148,6 +148,13 @@ if (( JS )); then
     APEX="$(printf '%s' "$H" | awk -F. -v n="$labels" '{s=$(NF-n+1); for(i=NF-n+2;i<=NF;i++) s=s"."$i; print s}')"
     python3 "$SELF_DIR/../../js-security-analysis/scripts/extract_hosts.py" \
       --root "$JSRUN" --domain "$APEX" || recon_warn "host extraction failed"
+    if [[ -f "$RUN/headers.txt" ]]; then
+      python3 "$SELF_DIR/../../js-security-analysis/scripts/extract_csp_hosts.py" \
+        --root "$JSRUN" --headers "$RUN/headers.txt" --domain "$APEX" \
+        || recon_warn "CSP host extraction failed"
+    else
+      recon_warn "CSP extraction skipped: $RUN/headers.txt not found"
+    fi
     if (( WAYBACK )); then
       python3 "$SELF_DIR/../../js-wayback-diff/scripts/wayback_timeline.py" --root "$JSRUN" \
         --domain "$APEX" --months 24 --max-urls 15 --max-snapshots 4 || recon_warn "wayback timeline failed"

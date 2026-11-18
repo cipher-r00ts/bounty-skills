@@ -59,8 +59,18 @@ build custom wordlists.
 
 Browser capture via `agent-browser` through Caido, first-party only
 (`--same-site-only`), capped with `--js-max` (default 80). Then
-`extract_hosts.py` writes in-scope and third-party hosts. `--wayback` adds the
-timeline and historical diff.
+`extract_hosts.py` writes in-scope and third-party hosts. Parse the host map's
+CSP headers as a second inventory:
+
+```bash
+python3 .opencode/skills/js-security-analysis/scripts/extract_csp_hosts.py \
+  --root targets/<target>/artifacts/recon/js \
+  --headers targets/<target>/artifacts/recon/hosts/<host>/headers.txt \
+  --domain <root>
+```
+
+New in-scope hosts go back to `recon-single-host`; third-party or out-of-scope
+hosts are leads only. `--wayback` adds the timeline and historical diff.
 
 ### 3. Wordlists
 
@@ -107,6 +117,13 @@ Hits require a matching response body, not just a 200. Add stack-specific
 cheatsheets under `references/tech/` as they are provided; the script's check
 table is the place to wire new paths.
 
+If Actuator is exposed, enumerate the links from `/actuator` and
+`/actuator/mappings`. Do not fetch `/actuator/heapdump` in the automated sweep:
+it can be large and may contain credentials, tokens, or session material. Treat
+it as a separate, explicitly authorized, bounded check with private storage and
+redaction. A public example is JS on `tesla.com` referencing
+`zone-cdn.tesla.net`, whose Actuator heapdump leaked AWS credentials.
+
 ## Output
 
 ```text
@@ -132,6 +149,7 @@ the end; fix failures rather than ignoring them.
 - Never commit auth headers; they live under `/tmp/recon-auth/`.
 - Fuzzing is rate-limited and direct; do not raise the rate to finish faster.
 - Technology checks are GET-only and read a bounded body. No exploitation.
-- Historical and JS-discovered hosts are leads; do not test outside recorded
-  scope.
+- Historical, JS-, and CSP-discovered hosts are leads; do not test outside
+  recorded scope.
+- Never auto-download `/actuator/heapdump` or similar diagnostic dumps.
 - If the program forbids automated scanning, run the map and JS stages only.

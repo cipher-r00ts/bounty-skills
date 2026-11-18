@@ -94,6 +94,30 @@ identities, so this is expected behavior rather than account farming. The
 prohibition on creating accounts to evade rate limits still applies, and any
 program-specific signup restrictions still take precedence.
 
+## Knowledge base integration
+
+The three core hunting skills (`bug-bounty`, `bug-bounty-investigate`,
+`bug-bounty-report`) read a private knowledge base at `$KNOWLEDGE_BASE`
+(fallback: `~/knowledge-base`). The integration is deliberately thin:
+
+- The vault owns knowledge and evidence. Skills cite pages and stable
+  `HOOK-<OWNER>-<NNN>` IDs; they do not copy page content.
+- `skills.map.yaml` is the lockfile: skill -> pages -> hook IDs -> reviewed KB
+  revision -> eval cases.
+- Each wired skill has a short `## Knowledge base` section.
+- `evals/cases/` holds frozen seed scenarios, not a runner.
+- `scripts/kb_check.py` validates the mapping and reports pages that changed
+  after the last review.
+
+```bash
+python3 scripts/kb_check.py
+python3 scripts/kb_check.py --json
+```
+
+See [docs/knowledge-base.md](docs/knowledge-base.md) for the operating rhythm
+and the rule for creating a new skill. The vault must not name or store skills;
+the manifest lives here.
+
 ## Notes on this copy
 
 This repo is the canonical working copy. The private hunting project keeps its

@@ -1,0 +1,60 @@
+# Knowledge base integration
+
+The skills consume the private knowledge base at `$KNOWLEDGE_BASE` (fallback:
+`~/knowledge-base`). The vault owns knowledge and evidence; this repository owns
+procedure and tooling. Do not copy pages into skills.
+
+## The contract
+
+1. **Pages explain; hooks instruct.** Every consumer-facing page has a
+   `## Skill hooks` section with stable `HOOK-<OWNER>-<NNN>` IDs. A hook has one
+   rule and a `*Verify:*` check.
+2. **Skills cite, don't copy.** Each skill has a short `## Knowledge base`
+   section with the pages and hook ranges it uses.
+3. **The manifest is the lockfile.** `skills.map.yaml` maps each skill to its
+   pages, hook IDs, eval cases, and the KB revision it was last reviewed
+   against. It lives here, not in the vault.
+4. **The checker reports drift.** `python3 scripts/kb_check.py` validates the
+   mapping and lists pages that changed after `reviewed_against`.
+5. **Changes ship as proposals.** A KB change that implies different behavior
+   creates a proposal in the vault. The skill edit points back to the proposal
+   and the hook IDs.
+
+## Operating rhythm
+
+| When | Do |
+|---|---|
+| Daily | Ingest sources and update KB pages/hooks. Do not edit skills. |
+| Weekly | Run `kb_check.py`; group changed hooks by skill; open or refresh proposals; batch approved skill edits. |
+| Monthly | Run the eval cases; prune or merge skills; review unimplemented and stale hooks. |
+| During a hunt | Freeze skill edits. Record failures and surprises as cases or open questions. |
+| After a hunt | Distill lessons into the KB; promote only repeated, sourced rules. |
+
+## Promotion rule
+
+Create a new skill only when both are true:
+
+- **Demand:** the same failure or workflow appeared in 2-3 hunts, or the work
+  needs its own trigger, tools, permissions, or context.
+- **Supply:** a stable KB page, hooks with evidence and counterexamples, and at
+  least one eval case.
+
+Otherwise update an existing section, add a reference, or leave the knowledge on
+the page. A new skill is the last resort.
+
+## Adding a KB dependency to a skill
+
+1. Read the owning page and pick the exact hook IDs.
+2. Add them to `skills.map.yaml` under the skill.
+3. Add or update a short `## Knowledge base` block in `SKILL.md`.
+4. Add an eval case that fails without the behavior.
+5. Run `python3 scripts/kb_check.py`.
+6. Set `reviewed_against` to the current KB commit and `reviewed_on` to the
+   review date.
+
+## What the checker does not do
+
+It does not edit skills, generate prose, run evals, or decide whether a hook is
+good. Those remain review actions. It only answers: does the mapping point at
+real pages and hooks, are the eval cases present, and has the KB moved since the
+last review?

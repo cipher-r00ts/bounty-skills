@@ -11,6 +11,20 @@ and missing next step, rather than opening standalone report/verification work.
 Drop informational and isolated Low leads from active pursuit. Do not equate
 policy ineligibility with technical refutation or inflate a gadget's severity.
 
+## Knowledge base
+
+Read these before testing; apply the cited hook IDs, not just the prose:
+
+- `$KNOWLEDGE_BASE/wiki/techniques/authorization-and-idor.md` — prerequisite ledger, acquisition, and submission floors (`HOOK-AUTHZ-*`).
+- `$KNOWLEDGE_BASE/wiki/techniques/closure-and-verification.md` — angle, terminal status, and verifier rules (`HOOK-CLOSE-*`).
+- `$KNOWLEDGE_BASE/wiki/hackbot/artifact-model.md` — Lead vs Gadget vs Finding and the open-prerequisite rule (`HOOK-ART-*`).
+
+The vault is mounted at `$KNOWLEDGE_BASE`; if that variable is unset, use
+`~/knowledge-base`. The exact page/hook mapping and reviewed revision are in
+`skills.map.yaml`. Do
+not copy target-private material or secrets from the knowledge base into this
+skill.
+
 Read `bug-bounty` context and the selected hypothesis. Load only the relevant tool
 or technique references; document their paths/versions in the procedure. Claim
 the hypothesis and any account/browser resources before testing. Check the

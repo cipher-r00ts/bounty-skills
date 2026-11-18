@@ -11,6 +11,21 @@ only in private chain-gadget notes or as a proven component of a stronger report
 never describe a hypothetical chain as demonstrated impact. See the shared
 [severity policy](../bug-bounty/references/severity-policy.md).
 
+## Knowledge base
+
+Read these before drafting; apply the cited hook IDs, not just the prose:
+
+- `$KNOWLEDGE_BASE/wiki/techniques/reporting-and-evidence.md` — evidence roles, report contract, and dedupe keys (`HOOK-REPORT-*`).
+- `$KNOWLEDGE_BASE/wiki/techniques/closure-and-verification.md` — fresh-context verification and terminal verdicts (`HOOK-CLOSE-*`).
+- `$KNOWLEDGE_BASE/wiki/hackbot/artifact-model.md` — Finding vs Gadget vs Lead and the operator boundary (`HOOK-ART-*`).
+- `$KNOWLEDGE_BASE/wiki/hackbot/secrets-and-privacy.md` — redaction and secret handling (`HOOK-SEC-*`).
+
+The vault is mounted at `$KNOWLEDGE_BASE`; if that variable is unset, use
+`~/knowledge-base`. The exact page/hook mapping and reviewed revision are in
+`skills.map.yaml`. Do
+not copy target-private material or secrets from the knowledge base into this
+skill.
+
 Read the supported claim, relevant attempts, verification result, and engagement
 requirements. Preserve original attribution and evidence references. Reconcile
 contradictory observations before summarizing; do not average verdicts or hide

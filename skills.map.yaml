@@ -1,0 +1,95 @@
+# Skill -> knowledge-base lockfile.
+#
+# This file lives with the skills, not in the knowledge base. The vault must not
+# name or store skills. Update `reviewed_against` only after reviewing the
+# affected pages and hook IDs.
+#
+# Check with:
+#   python3 scripts/kb_check.py
+#   python3 scripts/kb_check.py --json
+
+schema: 1
+knowledge_base_env: KNOWLEDGE_BASE
+knowledge_base_fallback: "~/knowledge-base"
+
+skills:
+  bug-bounty:
+    pages:
+      - wiki/syntheses/pipeline-gap-analysis.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/hackbot/agent-contract.md
+    hooks:
+      - HOOK-PIPE-001
+      - HOOK-PIPE-002
+      - HOOK-PIPE-003
+      - HOOK-PIPE-004
+      - HOOK-PIPE-005
+      - HOOK-PIPE-006
+      - HOOK-PIPE-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-AGENT-001
+      - HOOK-AGENT-002
+      - HOOK-AGENT-003
+      - HOOK-AGENT-004
+      - HOOK-AGENT-005
+      - HOOK-AGENT-006
+      - HOOK-AGENT-007
+    evals:
+      - EVAL-CLOSE-001
+    # Reviewed against the KB revision that landed the hook contract.
+    reviewed_against: "1826f7c"
+    reviewed_on: "2026-11-18"
+
+  bug-bounty-investigate:
+    pages:
+      - wiki/techniques/authorization-and-idor.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/hackbot/artifact-model.md
+    hooks:
+      - HOOK-AUTHZ-001
+      - HOOK-AUTHZ-002
+      - HOOK-AUTHZ-003
+      - HOOK-AUTHZ-004
+      - HOOK-AUTHZ-005
+      - HOOK-AUTHZ-006
+      - HOOK-AUTHZ-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-ART-001
+      - HOOK-ART-005
+    evals:
+      - EVAL-AUTHZ-001
+      - EVAL-AUTHZ-002
+    reviewed_against: "1826f7c"
+    reviewed_on: "2026-11-18"
+
+  bug-bounty-report:
+    pages:
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/hackbot/artifact-model.md
+      - wiki/hackbot/secrets-and-privacy.md
+    hooks:
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-004
+      - HOOK-REPORT-005
+      - HOOK-REPORT-006
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-004
+      - HOOK-CLOSE-005
+      - HOOK-CLOSE-006
+      - HOOK-ART-001
+      - HOOK-ART-006
+      - HOOK-SEC-003
+      - HOOK-SEC-006
+    evals:
+      - EVAL-REPORT-001
+      - EVAL-REPORT-002
+      - EVAL-CLOSE-002
+    reviewed_against: "1826f7c"
+    reviewed_on: "2026-11-18"

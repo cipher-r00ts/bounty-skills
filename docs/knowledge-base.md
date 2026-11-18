@@ -46,6 +46,21 @@ Create a new skill only when both are true:
 Otherwise update an existing section, add a reference, or leave the knowledge on
 the page. A new skill is the last resort.
 
+## Bug class skills
+
+`bug-class` routes from an observed behavior to one of 17 class skills
+(`bug-class-xss`, `bug-class-ssrf`, `bug-class-csrf`, `bug-class-sqli`,
+`bug-class-idor`, and the rest). Each class skill:
+
+- cites its KB technique page and class catalog;
+- cites the shared gates in `bug-class/references/class-method.md`;
+- has a manifest entry with the class hooks, common hooks, and shared evals;
+- uses the class catalog's measured stats and report ids, not generic advice.
+
+When a new class technique page lands, add or update the class skill, its
+manifest entry, and one eval. When a class page changes, run `kb_check.py` and
+review the diff before updating `reviewed_against`.
+
 ## Adding a KB dependency to a skill
 
 1. Read the owning page and pick the exact hook IDs.

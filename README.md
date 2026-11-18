@@ -23,6 +23,7 @@ git clone <this-repo> ~/skills
 mkdir -p your-project/.opencode/skills
 cd your-project/.opencode/skills
 for src in "$HOME"/skills/*/; do
+  [ -f "$src/SKILL.md" ] || continue
   ln -sfn "$src" "$(basename "$src")"
 done
 ```
@@ -35,6 +36,7 @@ Global install (symlink as well):
 mkdir -p ~/.config/opencode/skills
 cd ~/.config/opencode/skills
 for src in "$HOME"/skills/*/; do
+  [ -f "$src/SKILL.md" ] || continue
   ln -sfn "$src" "$(basename "$src")"
 done
 ```
@@ -50,6 +52,7 @@ Restart OpenCode after installing so it rescans skill directories.
 | Skill | Purpose |
 |---|---|
 | `bug-bounty` | Coordinator: hypothesis memory, evidence, resume packets, independent reproduction |
+| `bug-class` | Router from an observed behavior to the matching class skill |
 | `bug-bounty-map` | Map actors, workflows, trust boundaries, and observed behavior into hypotheses |
 | `bug-bounty-walk` | Discover hypotheses through real browser workflows and captured traffic |
 | `bug-bounty-investigate` | Controlled tests for one concrete hypothesis; Medium+ focus |
@@ -73,13 +76,44 @@ Restart OpenCode after installing so it rescans skill directories.
 | `caido-mode` | Caido SDK CLI: HTTPQL history search, proxied curl, replay, collections |
 | `unlazy` | Completion discipline: acceptance gates, Depth Tree, evidence checks |
 
+### Bug class skills
+
+One skill per corpus class, each wired to its KB technique page, class catalog,
+and the shared class method:
+
+| Skill | Class |
+|---|---|
+| `bug-class-xss` | Cross-site scripting |
+| `bug-class-ssrf` | Server-side request forgery |
+| `bug-class-idor` | IDOR / object-level authorization |
+| `bug-class-csrf` | Cross-site request forgery |
+| `bug-class-sqli` | SQL injection |
+| `bug-class-open-redirect` | Open redirect |
+| `bug-class-path-traversal` | Path traversal / local file read |
+| `bug-class-rce` | Code execution |
+| `bug-class-information-disclosure` | Information disclosure |
+| `bug-class-access-control` | Access control / BAC |
+| `bug-class-authentication` | Authentication |
+| `bug-class-business-logic` | Business logic |
+| `bug-class-misconfiguration` | Misconfiguration |
+| `bug-class-cryptography` | Cryptography |
+| `bug-class-injection-smuggling` | Injection and smuggling |
+| `bug-class-dos` | Denial of service |
+| `bug-class-memory-corruption` | Memory corruption |
+
+`bug-class` chooses between them from observed behavior. The class method lives
+at `bug-class/references/class-method.md`; it carries the shared evidence,
+closure, and corpus gates.
+
 ## Using the bug-bounty group
 
 The `bug-bounty*` skills are a coordinated set, not independent prompts.
 `bug-bounty` is the entry point and routes work to the focused skills, which in
 turn call the recon, JavaScript, Caido, and registration skills for execution.
-Install the whole repo rather than a single `bug-bounty` folder, and keep the
-group together when copying it into another project.
+The `bug-class*` skills are the class layer used by `bug-bounty-investigate`;
+keep them installed with the group. Install the whole repo rather than a single
+`bug-bounty` folder, and keep the group together when copying it into another
+project.
 
 `bug-bounty/scripts/install.py` can symlink the group into OpenCode, Codex, and
 `~/.local/bin`:

@@ -39,7 +39,7 @@ skills:
     evals:
       - EVAL-CLOSE-001
     # Reviewed against the KB revision that landed the hook contract.
-    reviewed_against: "1826f7c"
+    reviewed_against: "8fcc540"
     reviewed_on: "2026-11-18"
 
   bug-bounty-investigate:
@@ -63,7 +63,7 @@ skills:
     evals:
       - EVAL-AUTHZ-001
       - EVAL-AUTHZ-002
-    reviewed_against: "1826f7c"
+    reviewed_against: "8fcc540"
     reviewed_on: "2026-11-18"
 
   bug-bounty-report:
@@ -91,5 +91,573 @@ skills:
       - EVAL-REPORT-001
       - EVAL-REPORT-002
       - EVAL-CLOSE-002
-    reviewed_against: "1826f7c"
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-xss:
+    pages:
+      - wiki/reports/by-class/xss.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/xss.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-XSS-001
+      - HOOK-XSS-002
+      - HOOK-XSS-003
+      - HOOK-XSS-004
+      - HOOK-XSS-005
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-ssrf:
+    pages:
+      - wiki/reports/by-class/ssrf.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/ssrf.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-SSRF-001
+      - HOOK-SSRF-002
+      - HOOK-SSRF-003
+      - HOOK-SSRF-004
+      - HOOK-SSRF-005
+      - HOOK-SSRF-006
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-idor:
+    pages:
+      - wiki/reports/by-class/idor.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/authorization-and-idor.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-AUTHZ-001
+      - HOOK-AUTHZ-002
+      - HOOK-AUTHZ-003
+      - HOOK-AUTHZ-004
+      - HOOK-AUTHZ-005
+      - HOOK-AUTHZ-006
+      - HOOK-AUTHZ-007
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-csrf:
+    pages:
+      - wiki/reports/by-class/csrf.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/csrf.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-CSRF-001
+      - HOOK-CSRF-002
+      - HOOK-CSRF-003
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-sqli:
+    pages:
+      - wiki/reports/by-class/sqli.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/sql-injection.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-SQLI-001
+      - HOOK-SQLI-002
+      - HOOK-SQLI-003
+      - HOOK-SQLI-004
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-open-redirect:
+    pages:
+      - wiki/reports/by-class/redir.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/open-redirect.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-REDIR-001
+      - HOOK-REDIR-002
+      - HOOK-REDIR-003
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-path-traversal:
+    pages:
+      - wiki/reports/by-class/trav.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/path-traversal.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-TRAV-001
+      - HOOK-TRAV-002
+      - HOOK-TRAV-003
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-rce:
+    pages:
+      - wiki/reports/by-class/rce.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/code-execution.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-RCE-001
+      - HOOK-RCE-002
+      - HOOK-RCE-003
+      - HOOK-RCE-004
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-information-disclosure:
+    pages:
+      - wiki/reports/by-class/info.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/information-disclosure.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-INFO-001
+      - HOOK-INFO-002
+      - HOOK-INFO-003
+      - HOOK-INFO-004
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-access-control:
+    pages:
+      - wiki/reports/by-class/acl.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/access-control.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-ACL-001
+      - HOOK-ACL-002
+      - HOOK-ACL-003
+      - HOOK-ACL-004
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-authentication:
+    pages:
+      - wiki/reports/by-class/auth.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/authentication.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-AUTH-001
+      - HOOK-AUTH-002
+      - HOOK-AUTH-003
+      - HOOK-AUTH-004
+      - HOOK-AUTH-005
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-business-logic:
+    pages:
+      - wiki/reports/by-class/logic.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/business-logic.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-LOGIC-001
+      - HOOK-LOGIC-002
+      - HOOK-LOGIC-003
+      - HOOK-LOGIC-004
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-misconfiguration:
+    pages:
+      - wiki/reports/by-class/conf.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/misconfiguration.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-CONF-001
+      - HOOK-CONF-002
+      - HOOK-CONF-003
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-cryptography:
+    pages:
+      - wiki/reports/by-class/crypto.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/cryptography.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-CRYPTO-001
+      - HOOK-CRYPTO-002
+      - HOOK-CRYPTO-003
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-injection-smuggling:
+    pages:
+      - wiki/reports/by-class/inj.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/injection-and-smuggling.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-INJ-001
+      - HOOK-INJ-002
+      - HOOK-INJ-003
+      - HOOK-INJ-004
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-dos:
+    pages:
+      - wiki/reports/by-class/dos.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/denial-of-service.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-DOS-001
+      - HOOK-DOS-002
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class-memory-corruption:
+    pages:
+      - wiki/reports/by-class/mem.md
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/memory-corruption.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+      - HOOK-MEM-001
+      - HOOK-MEM-002
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
+    reviewed_on: "2026-11-18"
+
+  bug-class:
+    pages:
+      - wiki/syntheses/public-report-corpus-baseline.md
+      - wiki/reports/_index.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/techniques/closure-and-verification.md
+    hooks:
+      - HOOK-CORPUS-001
+      - HOOK-CORPUS-002
+      - HOOK-CORPUS-003
+      - HOOK-CORPUS-004
+      - HOOK-REPORT-001
+      - HOOK-REPORT-002
+      - HOOK-REPORT-003
+      - HOOK-REPORT-005
+      - HOOK-REPORT-007
+      - HOOK-CLOSE-001
+      - HOOK-CLOSE-002
+      - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
+    evals:
+      - EVAL-CLASS-EVIDENCE
+      - EVAL-CLASS-CLOSURE
+    reviewed_against: "8fcc540"
     reviewed_on: "2026-11-18"

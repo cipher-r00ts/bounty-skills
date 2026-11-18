@@ -25,8 +25,10 @@ The vault is mounted at `$KNOWLEDGE_BASE`; if that variable is unset, use
 not copy target-private material or secrets from the knowledge base into this
 skill.
 
-Read `bug-bounty` context and the selected hypothesis. Load only the relevant tool
-or technique references; document their paths/versions in the procedure. Claim
+Read `bug-bounty` context and the selected hypothesis. Load the matching
+`bug-class-*` skill for the class (use `bug-class` to choose), plus only the
+relevant tool or technique references; document their paths/versions in the
+procedure. Claim
 the hypothesis and any account/browser resources before testing. Check the
 program constraints, current identity, budget, and baseline session health.
 

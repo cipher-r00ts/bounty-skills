@@ -55,6 +55,8 @@ that its browser session or background process stopped.
 Load skills progressively:
 
 - `bug-bounty-map` when facts about application behavior or trust boundaries are missing.
+- `bug-class` when the hypothesis has a known vulnerability class; it routes to the matching
+  `bug-class-*` skill (XSS, SSRF, CSRF, SQLi, IDOR, access control, and the rest).
 - `bug-bounty-access` when a planned test needs unverified roles, sessions, or owned objects.
 - `bug-bounty-walk` for browser-led discovery and session-owned flow observations.
 - `bug-bounty-investigate` for a concrete hypothesis and discriminating tests.

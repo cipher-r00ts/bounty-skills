@@ -1,6 +1,7 @@
 ---
 name: bug-class-xss
 description: >
+  Load before the first target request for an XSS hypothesis.
   Test and report cross-site scripting: stored, reflected, and DOM execution in a trusted rendering context. Use for markdown, wiki, chat, diagram, profile, admin, and SVG/HTML surfaces.
 ---
 
@@ -13,21 +14,45 @@ XSS is a reach-and-origin problem, not a payload problem. The money is stored ex
 Read these before acting; apply the cited hook IDs, not just the prose:
 
 - `$KNOWLEDGE_BASE/wiki/reports/by-class/xss.md` — class catalog, measured stats, and report ids.
-- `$KNOWLEDGE_BASE/wiki/techniques/xss.md` — class technique and hooks (HOOK-XSS-001..HOOK-XSS-005).
+- `$KNOWLEDGE_BASE/wiki/techniques/xss.md` — class technique and hooks (HOOK-XSS-001..HOOK-XSS-007).
+- `$KNOWLEDGE_BASE/wiki/syntheses/xss-mechanism-playbook.md` — the execution ladder and ten mechanism cards (HOOK-XSSM-001..HOOK-XSSM-009). Cards 4–7 link the DOM, CSTI, and JSONP pages.
+- `$KNOWLEDGE_BASE/wiki/tools/firing-range.md` — the ground-truth practice lab and its negative controls.
 - `.opencode/skills/bug-class/references/class-method.md` — shared evidence, closure, and corpus gates.
 
 The vault is mounted at `$KNOWLEDGE_BASE`; if that variable is unset, use
 `~/knowledge-base`.
 
-KB status: Technique page and measured catalog.
+KB status: Technique page, measured catalog, execution playbook, and ground-truth lab.
 
 ## When to use
 
-Use when user-controlled content is rendered as HTML, an attribute, JavaScript, a URL, or a markup subset, and execution may reach another user or a privileged origin.
+Use when user-controlled content is rendered as HTML, an attribute, JavaScript, a URL, or a markup subset, and execution may reach another user or a privileged origin. Also use it when the payload arrives through a DOM source (`location`, storage, `window.name`, `postMessage`), a client-side template (AngularJS `{{ }}`), or a JSONP callback, even if the server response looks clean.
 
 ## Class model
 
 Classify stored, reflected, or DOM before payload work. The class fixes the victim path, the severity ceiling, and the evidence: stored needs a second viewer, reflected needs a crafted link, DOM needs a navigation path to the sink. Prove execution in the target origin, not in a sandbox or `data:` URL.
+
+## Mechanism ladder
+
+A reflection is not the bug; the context is. Work one mechanism at a time:
+
+1. **Classify** stored, reflected, or DOM and write the victim path in the angle file.
+2. **Fingerprint the context** with one probe (`zq1'"<>=/&`) and read both the raw response and the rendered DOM. Name the position: HTML text, attribute, tag or attribute name, comment, raw-text element, `srcdoc`, script, style, URL, or JSON.
+3. **Pick the matching card** from the playbook and send the minimal grammar for that context. Do not open with a generic `<script>alert(1)</script>`.
+4. **Fire it in a browser** and capture execution with `document.domain` visible. DOM: instrument the sink and prove the source→sink trace first. `postMessage`: send from an attacker origin. Angular: confirm `angular.version` and `{{7*7}}` → `49` in the DOM. JSONP: map the callback grammar.
+5. **On failure, change the assumption, not the payload count.** Re-check the context, the encoding, and the victim route. Prefer parser differentials (unicode, mXSS, SVG/MathML, attribute context) over blocklist guessing, and test one bypass family at a time while recording the characters that survived.
+6. **Escalate only through** reach, privilege, a CSP or sanitizer bypass, or a chain. If none exists, record `CANDIDATE` and stop.
+
+## Practice loop
+
+Ground truth before live targets. Use Firing Range locally, or the public instance with targeted, polite requests:
+
+1. Pick the family that matches the mechanism you are testing.
+2. Run the card. **Pass means execution at the intended endpoint**, not a payload that looks right in the response.
+3. If it fails, the card or the trigger is wrong; fix it before moving on.
+4. Record the winning triple: source → sink → encoding, plus browser and date.
+5. Map the triple to the live target. The grammar stays; the encoding, reach, and impact change.
+6. Never report the lab. Its only output is a validated mechanism.
 
 ## Where it lives
 
@@ -37,15 +62,9 @@ Classify stored, reflected, or DOM before payload work. The class fixes the vict
 - Admin panels and staff-facing queues where execution reaches a higher privilege.
 - OAuth, SSO, login, and error pages that reflect state into a login origin.
 - Uploaded SVG, HTML, and office documents served from the target origin.
-
-## Test sequence
-
-1. Classify stored, reflected, or DOM and write the victim path in the angle file.
-2. Map the exact context: HTML body, attribute, JS string, URL, CSS, or markup subset.
-3. Establish a baseline request and a unique marker; prove execution with a captured DOM or console showing the target's `document.domain`.
-4. Establish reach: a second account for stored, a clean session for reflected, a navigation path for DOM.
-5. Escalate only with evidence: session theft, admin action, or a CSP bypass. Price the finding on reach and origin privilege.
-6. When a sanitizer blocks the obvious payload, switch to parser differentials (unicode, mXSS, SVG/MathML, attribute context) rather than adding payloads to a blocklist.
+- SPA routes, hash routers, and bundled JavaScript where `location.*`, storage, or `window.name` reaches a sink.
+- JSONP endpoints and widget bootstrappers with a URL-driven callback.
+- Client-side template rendering (AngularJS 1.x) assembled from server-side user input.
 
 ## Evidence bar
 
@@ -81,12 +100,15 @@ Stored execution in a trusted renderer is the class's short head. Do not general
 ## Handoff
 
 - `bug-bounty-walk` for browser-led discovery and session-owned flows.
+- `js-security-analysis` for DOM sources, sinks, routes, and JSONP callbacks in bundles.
+- `caido-mode` for the captured request/response pair behind each reflection.
 - `bug-bounty-counterevidence`, `bug-bounty-prerequisites`, `bug-bounty-verify`, `bug-bounty-report`, and `bug-bounty-dedupe` as needed.
 
 ## Stop conditions
 
 - No baseline, no independent verification, or no named impact.
 - The only signal is a scanner label, a version banner, or an error message.
+- A test-bed success is presented as a live finding; the lab validates the mechanism, not the target.
 - The test would be destructive, persistent, or availability-affecting without explicit authorization.
 - A third-party or out-of-scope asset would receive traffic.
 - Target-private material, secrets, or unredacted PII would enter the artifact.

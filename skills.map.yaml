@@ -17,8 +17,15 @@ skills:
     pages:
       - wiki/syntheses/pipeline-gap-analysis.md
       - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/kickoff-and-hypothesis.md
       - wiki/hackbot/agent-contract.md
     hooks:
+      - HOOK-KICK-001
+      - HOOK-KICK-002
+      - HOOK-KICK-005
+      - HOOK-KICK-006
+      - HOOK-KICK-008
+      - HOOK-KICK-009
       - HOOK-PIPE-001
       - HOOK-PIPE-002
       - HOOK-PIPE-003
@@ -29,6 +36,7 @@ skills:
       - HOOK-CLOSE-001
       - HOOK-CLOSE-002
       - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
       - HOOK-AGENT-001
       - HOOK-AGENT-002
       - HOOK-AGENT-003
@@ -38,9 +46,36 @@ skills:
       - HOOK-AGENT-007
     evals:
       - EVAL-CLOSE-001
-    # Reviewed against the KB revision that landed the hook contract.
-    reviewed_against: "8fcc540"
-    reviewed_on: "2026-11-18"
+      - EVAL-CLOSE-003
+      - EVAL-COVERAGE-001
+      - EVAL-ORCH-001
+    # Reviewed against the KB revision that landed the kickoff contract.
+    reviewed_against: "680a481"
+    reviewed_on: "2026-12-06"
+
+  bug-bounty-kickoff:
+    pages:
+      - wiki/techniques/kickoff-and-hypothesis.md
+      - wiki/techniques/closure-and-verification.md
+      - wiki/techniques/reporting-and-evidence.md
+      - wiki/syntheses/rejection-taxonomy.md
+    hooks:
+      - HOOK-KICK-001
+      - HOOK-KICK-002
+      - HOOK-KICK-003
+      - HOOK-KICK-004
+      - HOOK-KICK-005
+      - HOOK-KICK-006
+      - HOOK-KICK-007
+      - HOOK-KICK-008
+      - HOOK-KICK-009
+      - HOOK-REPORT-001
+    evals:
+      - EVAL-KICKOFF-001
+      - EVAL-KICKOFF-002
+      - EVAL-KICKOFF-003
+    reviewed_against: "680a481"
+    reviewed_on: "2026-12-06"
 
   bug-bounty-investigate:
     pages:
@@ -58,6 +93,7 @@ skills:
       - HOOK-CLOSE-001
       - HOOK-CLOSE-002
       - HOOK-CLOSE-003
+      - HOOK-CLOSE-007
       - HOOK-ART-001
       - HOOK-ART-005
     evals:
@@ -90,6 +126,7 @@ skills:
     evals:
       - EVAL-REPORT-001
       - EVAL-REPORT-002
+      - EVAL-REPORT-003
       - EVAL-CLOSE-002
     reviewed_against: "8fcc540"
     reviewed_on: "2026-11-18"
@@ -102,6 +139,8 @@ skills:
       - wiki/techniques/reporting-and-evidence.md
       - wiki/techniques/closure-and-verification.md
       - wiki/techniques/xss.md
+      - wiki/syntheses/xss-mechanism-playbook.md
+      - wiki/tools/firing-range.md
     hooks:
       - HOOK-CORPUS-001
       - HOOK-CORPUS-002
@@ -121,11 +160,26 @@ skills:
       - HOOK-XSS-003
       - HOOK-XSS-004
       - HOOK-XSS-005
+      - HOOK-XSS-006
+      - HOOK-XSS-007
+      - HOOK-XSSM-001
+      - HOOK-XSSM-002
+      - HOOK-XSSM-003
+      - HOOK-XSSM-004
+      - HOOK-XSSM-005
+      - HOOK-XSSM-006
+      - HOOK-XSSM-007
+      - HOOK-XSSM-008
+      - HOOK-XSSM-009
+      - HOOK-FRNG-001
+      - HOOK-FRNG-002
+      - HOOK-FRNG-004
     evals:
       - EVAL-CLASS-EVIDENCE
       - EVAL-CLASS-CLOSURE
-    reviewed_against: "8fcc540"
-    reviewed_on: "2026-11-18"
+      - EVAL-XSSM-001
+    reviewed_against: "b608b95"
+    reviewed_on: "2026-12-08"
 
   bug-class-ssrf:
     pages:
@@ -284,11 +338,12 @@ skills:
       - HOOK-REDIR-001
       - HOOK-REDIR-002
       - HOOK-REDIR-003
+      - HOOK-REDIR-004
     evals:
       - EVAL-CLASS-EVIDENCE
       - EVAL-CLASS-CLOSURE
-    reviewed_against: "8fcc540"
-    reviewed_on: "2026-11-18"
+    reviewed_against: "b608b95"
+    reviewed_on: "2026-12-08"
 
   bug-class-path-traversal:
     pages:
@@ -507,11 +562,12 @@ skills:
       - HOOK-CONF-001
       - HOOK-CONF-002
       - HOOK-CONF-003
+      - HOOK-CONF-004
     evals:
       - EVAL-CLASS-EVIDENCE
       - EVAL-CLASS-CLOSURE
-    reviewed_against: "8fcc540"
-    reviewed_on: "2026-11-18"
+    reviewed_against: "b608b95"
+    reviewed_on: "2026-12-08"
 
   bug-class-cryptography:
     pages:

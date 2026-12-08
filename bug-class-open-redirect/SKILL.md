@@ -1,6 +1,7 @@
 ---
 name: bug-class-open-redirect
 description: >
+  Load before the first target request for an open redirect hypothesis.
   Test and report open redirects: next/return/redirect parameters, OAuth redirect_uri, login/logout flows, and allowlist bypasses. Use when a target-controlled URL sends the victim to an external origin.
 ---
 
@@ -13,7 +14,7 @@ An open redirect is usually a chain gadget, not a standalone payday. The finding
 Read these before acting; apply the cited hook IDs, not just the prose:
 
 - `$KNOWLEDGE_BASE/wiki/reports/by-class/redir.md` — class catalog, measured stats, and report ids.
-- `$KNOWLEDGE_BASE/wiki/techniques/open-redirect.md` — class technique and hooks (HOOK-REDIR-001..HOOK-REDIR-003).
+- `$KNOWLEDGE_BASE/wiki/techniques/open-redirect.md` — class technique and hooks (HOOK-REDIR-001..HOOK-REDIR-004).
 - `.opencode/skills/bug-class/references/class-method.md` — shared evidence, closure, and corpus gates.
 
 The vault is mounted at `$KNOWLEDGE_BASE`; if that variable is unset, use
@@ -42,9 +43,11 @@ Test the destination control, not just the parameter name. Allowlist bypasses in
 1. Capture the baseline redirect and destination.
 2. Set the destination to a host you control; record the status and `Location`.
 3. Try allowlist bypasses: userinfo, protocol-relative, backslash, encoded slash, subdomain, and path normalization.
-4. Confirm the victim path: a click, a login flow, or a token-bearing redirect.
-5. Chain only with a concrete consequence: OAuth code/token leak, SSRF, or credential phishing on the target origin.
-6. Do not report a redirect to an allow-listed or same-origin destination.
+4. Test scheme filters with case, whitespace, and control-character variants: `startsWith("javascript")` does not block `JaVaScRiPt:` or ` javascript:`.
+5. Check meta refresh and JavaScript `location` assignments as well as `Location` headers; either can be the only redirect path.
+6. Confirm the victim path: a click, a login flow, or a token-bearing redirect.
+7. Chain only with a concrete consequence: OAuth code/token leak, SSRF, or credential phishing on the target origin.
+8. Do not report a redirect to an allow-listed or same-origin destination.
 
 ## Evidence bar
 

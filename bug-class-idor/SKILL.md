@@ -1,6 +1,7 @@
 ---
 name: bug-class-idor
 description: >
+  Load before the first target request for an IDOR/BOLA hypothesis.
   Test and report IDOR/BOLA: object-level authorization, identifier acquisition, exports, GraphQL node IDs, and cross-tenant object access. Use when one principal can reach another principal's object.
 ---
 

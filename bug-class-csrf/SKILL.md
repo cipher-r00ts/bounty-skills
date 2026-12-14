@@ -1,6 +1,7 @@
 ---
 name: bug-class-csrf
 description: >
+  Load before the first target request for a CSRF hypothesis.
   Test and report CSRF: state-changing cross-site requests, token validation bypasses, SameSite gaps, login CSRF, and account-takeover chains. Use when a victim's ambient credentials can perform an action.
 ---
 

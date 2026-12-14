@@ -4,9 +4,17 @@ import argparse
 from pathlib import Path
 import sys
 
-SKILLS = ("bug-bounty", "bug-bounty-map", "bug-bounty-access", "bug-bounty-walk", "bug-bounty-investigate",
-          "bug-bounty-prerequisites", "bug-bounty-counterevidence", "bug-bounty-verify",
-          "bug-bounty-triage", "bug-bounty-dedupe", "bug-bounty-report")
+SKILLS = ("bug-bounty", "bug-bounty-kickoff", "bug-bounty-map", "bug-bounty-access", "bug-bounty-walk",
+          "bug-bounty-investigate", "bug-bounty-prerequisites", "bug-bounty-counterevidence",
+          "bug-bounty-verify", "bug-bounty-triage", "bug-bounty-dedupe", "bug-bounty-report",
+          "bug-class", "bug-class-xss", "bug-class-ssrf", "bug-class-idor", "bug-class-csrf",
+          "bug-class-sqli", "bug-class-open-redirect", "bug-class-path-traversal", "bug-class-rce",
+          "bug-class-information-disclosure", "bug-class-access-control", "bug-class-authentication",
+          "bug-class-business-logic", "bug-class-misconfiguration", "bug-class-cryptography",
+          "bug-class-injection-smuggling", "bug-class-dos", "bug-class-memory-corruption",
+          "bug-chain", "bug-chain-account-takeover", "bug-chain-privilege-escalation",
+          "bug-chain-data-exfiltration", "bug-chain-code-execution", "bug-chain-infrastructure",
+          "bug-chain-financial-impact", "bug-chain-browser-takeover")
 
 
 def main():
@@ -28,7 +36,8 @@ def main():
     # Retire only links created by the previous installation; leave unrelated files alone.
     legacy = [(directory / name.replace("bug-bounty", "pentest", 1),
                source / name.replace("bug-bounty", "pentest", 1))
-              for directory in (a.opencode_dir, a.codex_dir) for name in SKILLS]
+              for directory in (a.opencode_dir, a.codex_dir) for name in SKILLS
+              if "bug-bounty" in name]
     legacy.append((a.bin_dir / "pentest", source / "pentest/scripts/pentest.py"))
     retired = [dest for dest, expected in legacy
                if dest.is_symlink() and dest.resolve() == expected.resolve()]

@@ -61,6 +61,26 @@ When a new class technique page lands, add or update the class skill, its
 manifest entry, and one eval. When a class page changes, run `kb_check.py` and
 review the diff before updating `reviewed_against`.
 
+## Chain skills
+
+`bug-chain` routes a proven Low/Medium primitive to one of seven terminal-impact
+families: account takeover, privilege escalation, data exfiltration, code
+execution, infrastructure, financial impact, and browser takeover. Each family
+skill:
+
+- cites the terminal class pages and the shared gates in
+  `bug-chain/references/chain-method.md`;
+- keeps the class gate: the matching `bug-class-*` skill is still required before
+  each new primitive;
+- uses the pattern catalog in `bug-chain/references/chain-catalog.md` as a
+  finding aid, not a checklist;
+- has a manifest entry with the shared hooks, family hooks, and shared evals.
+
+The helper still requires exactly one `--class-skill` per hypothesis. Use the
+class of the next primitive and reclassify as the chain moves; never pass a chain
+skill as the class skill. A chain with an unresolved link is a `CANDIDATE` or
+`OPEN_PROOF_GAP`, not a Finding.
+
 ## Adding a KB dependency to a skill
 
 1. Read the owning page and pick the exact hook IDs.

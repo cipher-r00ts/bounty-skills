@@ -1,6 +1,7 @@
 ---
 name: bug-class-rce
 description: >
+  Load before the first target request for a code execution hypothesis.
   Test and report code execution: command injection, template/deserialization RCE, unsafe file writes, CI/CD execution, and dependency chains. Use when a controlled input reaches an interpreter or shell.
 ---
 

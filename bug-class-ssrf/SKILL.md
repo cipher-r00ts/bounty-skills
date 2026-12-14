@@ -1,6 +1,7 @@
 ---
 name: bug-class-ssrf
 description: >
+  Load before the first target request for an SSRF hypothesis.
   Test and report SSRF: URL fetchers, importers, previews, webhooks, renderers, and metadata access. Use when a server-side component fetches a URL or reaches an internal target.
 ---
 

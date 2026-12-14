@@ -18,7 +18,12 @@ mean the reviewing model needs the discovery history in its context.
 Confirm the claim's stated attacker capability and prerequisites. Independently
 derive and execute a minimal permitted reproduction with a baseline and negative
 control. Check the actual consequence, not only the investigator's response
-pattern. Use fresh owned objects when possible. Coordinate resource claims with
+pattern.
+
+Verify the target behavior before the exploit: if the target does not render,
+parse, execute, accept, or route the thing the claim requires, return `refuted`
+with that behavior check, not `blocked`. A missing precondition is a refutation
+of the claim as written. Use fresh owned objects when possible. Coordinate resource claims with
 the controller before account mutations or shared browser work.
 
 Keep the input package unchanged. Save your evidence separately and use a

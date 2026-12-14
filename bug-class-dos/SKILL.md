@@ -1,6 +1,7 @@
 ---
 name: bug-class-dos
 description: >
+  Load before the first target request for a denial of service hypothesis.
   Test and report denial of service: resource exhaustion, algorithmic complexity, ReDoS, zip/XML bombs, and connection exhaustion. Use only where policy allows and impact is measurable.
 ---
 

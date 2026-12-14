@@ -5,6 +5,15 @@ browser, provision accounts, test a target, classify impact with an LLM, or subm
 reports. Use the matching process skill and existing tools for those operations.
 All commands use `bug-bounty --run RUN COMMAND ...` and return the usual JSON envelope.
 
+## Coverage and execution loop
+
+The coverage agent maps the surface and records `not_tested` cells; the
+coordinator selects one cell or hypothesis; the execution agent claims and tests
+exactly that intent; the coverage agent re-reads `context` and `next` and updates
+the frontier. `next.coverage_queue` is the map frontier and `next.queue` is the
+hypothesis frontier; neither replaces the other. The role briefs are in
+[agent roles](agent-roles.md) and the cell model is in [coverage](coverage.md).
+
 ## Access and browser discovery
 
 ```bash
@@ -57,6 +66,8 @@ intended behavior, impact, prerequisites, controls, and honest limits:
 ```bash
 bug-bounty --run RUN triage --id H-0001 --owner triager --report report.md \
   --verdict pass --impact 'Demonstrated consequence' \
+  --measured-impact '3 of 20 payload variants returned other-tenant rows; 17 rejected' \
+  --proof-basis executed-live \
   --attacker-path 'Starting capability and evidenced acquisition/delivery chain' \
   --business-intent 'Documented or observed intended-behavior assessment' \
   --limits 'Actual bounded proof and limitations' --note 'Reason for this decision' \
@@ -65,7 +76,10 @@ bug-bounty --run RUN triage --id H-0001 --owner triager --report report.md \
 
 Verdicts are pass/rejected/needs-evidence. Pass requires a supported current claim,
 current reproduced verification, no unresolved/unreachable explicit prerequisites,
-and evidence. The helper requires these records; the reviewer judges their meaning.
+and evidence. Pass also requires `--measured-impact` (a number with its
+denominator or a concrete demonstrated outcome) and `--proof-basis`
+(`executed-live` or `executed-lab`; `static-analysis-unexecuted` cannot pass).
+The helper requires these records; the reviewer judges their meaning.
 It copies the report and records exact bytes, current hypothesis/reproduction,
 scope digest, and review fields. The triager may be the prior verifier, but both
 must differ from investigators. Labels are attribution, not authentication.

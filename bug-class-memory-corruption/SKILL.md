@@ -1,6 +1,7 @@
 ---
 name: bug-class-memory-corruption
 description: >
+  Load before the first target request for a memory corruption hypothesis.
   Test and report memory corruption: out-of-bounds, use-after-free, integer bugs, and info leaks in native or mobile parsers. Use when a crafted input causes a controlled memory-safety effect.
 ---
 

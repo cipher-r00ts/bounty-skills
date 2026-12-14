@@ -1,6 +1,7 @@
 ---
 name: bug-class-information-disclosure
 description: >
+  Load before the first target request for an information disclosure hypothesis.
   Test and report information disclosure: sensitive data in responses, errors, debug pages, source maps, backups, logs, and storage. Use when data is exposed without an authorization break.
 ---
 

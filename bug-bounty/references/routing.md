@@ -15,8 +15,14 @@ Use the smallest relevant bundle:
 - Captured application traffic: `caido-mode` for exact local command syntax,
   authentication file handling, proxy history, and Replay handoffs. Keep auth
   material out of new run metadata and public commands.
-- A plausible boundary failure: `bug-bounty-investigate`, then the specific local
-  technique reference justified by the mechanism. There is no required taxonomy.
+- A plausible boundary failure: `bug-bounty-investigate` plus the matching
+  `bug-class-*` skill loaded before the first target request. Use `bug-class` to
+  choose only when the class is unclear. The class skill is mandatory; the local
+  technique reference is then justified by the observed mechanism.
+- A proven Low/Medium gadget with a plausible stronger outcome: `bug-chain`, then
+  the terminal-impact family it names, then the matching `bug-class-*` before
+  each new primitive. The chain skill owns the link ledger; the class skill still
+  owns the primitive test.
 - Candidate closure: `bug-bounty-counterevidence`; name the actual control or keep
   the proof gap open. A blocked environment is not a negative test.
 - Supported claim: `bug-bounty-verify` in a fresh context, then `bug-bounty-report`.

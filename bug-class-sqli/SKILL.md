@@ -1,6 +1,7 @@
 ---
 name: bug-class-sqli
 description: >
+  Load before the first target request for a SQL injection hypothesis.
   Test and report SQL injection: error-based, boolean, time-based, stacked, second-order, ORM/framework, and WAF-bypass cases. Use when user input reaches a SQL parser.
 ---
 

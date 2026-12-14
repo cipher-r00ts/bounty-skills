@@ -1,13 +1,24 @@
 ---
 name: bug-class
 description: >
-  Route a bug bounty hypothesis to the matching vulnerability-class skill. Use when the bug class is unclear,
-  when choosing what to work on, or when loading the right `bug-class-*` skill for XSS, SSRF, CSRF, SQLi,
+  Route a bug bounty hypothesis to the matching vulnerability-class skill. Load this before any target request
+  when the bug class is unclear, then load the `bug-class-*` skill it names. Covers XSS, SSRF, CSRF, SQLi,
   IDOR, access control, authentication, business logic, injection, path traversal, open redirect, RCE,
-  information disclosure, misconfiguration, cryptography, DoS, or memory corruption.
+  information disclosure, misconfiguration, cryptography, DoS, and memory corruption.
 ---
 
 # Bug class router
+
+## Load one now
+
+This skill is a router, not a substitute for the class skill. Once you have
+picked the class from the table below, immediately call:
+
+`skill({ id: "bug-class-<class>" })`
+
+Do not send a target request, write a payload, or claim a hypothesis until that
+call returns. If the behavior is still ambiguous, load the two closest class
+skills and state the test that discriminates them.
 
 One class skill per corpus class. The class skill supplies the surfaces and test
 sequence; `references/class-method.md` supplies the shared evidence, closure, and
@@ -67,6 +78,15 @@ not make a class present; an observed behavior does.
 
 Read `references/class-method.md` before the class skill. It carries the
 evidence, closure, corpus-citation, and handoff rules that every class shares.
+
+## Chaining
+
+A class skill proves one primitive. When the standalone impact is below Medium,
+do not inflate it. Load `bug-chain` to decide whether the primitive supplies a
+required capability for a higher-severity terminal outcome. The chain family
+skill then governs the composition and still requires this class skill before
+each new primitive is tested. The chain layer is not a substitute for the class
+gate, and a gadget with no credible chain role is not an active work item.
 
 ## Knowledge base
 

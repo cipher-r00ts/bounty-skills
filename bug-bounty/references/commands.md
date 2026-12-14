@@ -17,6 +17,7 @@ hackbot target show TARGET --json
 bug-bounty init --target TARGET --scope-file scope.txt --owner coordinator \
   --objective 'Resolve the observed boundary discrepancy' --budget-minutes 60
 bug-bounty --run RUN add --owner investigator --priority 4 \
+  --class-skill bug-class-idor \
   --question 'Can actor A reach an object owned by actor B?' \
   --basis 'Observed object references in an authorized application flow' \
   --prerequisites 'Two researcher-owned accounts and one owned object each' \
@@ -26,6 +27,12 @@ bug-bounty --run RUN add --owner investigator --priority 4 \
 bug-bounty --run RUN claim --id H-0001 --owner investigator \
   --resource account-A --resource account-B --ttl-minutes 20
 ```
+
+New runs require `--class-skill` on `add`: load the matching `bug-class-*`
+skill first, then use its exact ID. To classify an existing hypothesis, run
+`bug-bounty --run RUN classify --id H-0001 --owner investigator --class-skill
+bug-class-idor`. The execution brief prints that skill ID as its first step, so
+a spawned agent cannot miss it.
 
 Claim renewals require the same owner and an unexpired claim. The resource list
 must retain every still-used resource. Every worker needing an account mutation,
@@ -65,6 +72,41 @@ the current helper validates the manifest bytes, not referenced image content.
 For registry captures, remove credential fields/headers entirely and record the
 account label separately. The conservative scanner also flags credential fields
 whose values have been replaced by placeholders.
+
+## Record coverage
+
+```bash
+bug-bounty --run RUN coverage --surface 'https://host/rest/files/{id}' \
+  --risk-area idor --outcome not_tested --owner coverage-agent \
+  --note 'Known object route; no execution yet'
+```
+
+`surface` and `risk_area` identify one cell; the latest entry for a cell wins and
+older rows stay as history. Outcomes:
+
+- `reported` — requires `--hypothesis` with a supported claim.
+- `no_issue_found` — requires `--evidence` for the controlled negative.
+- `ruled_out`, `not_applicable`, `needs_follow_up`, `not_tested` — require
+  `--note` with the control, reason, or next step.
+
+Open cells (`not_tested`, `needs_follow_up`) appear in `context.coverage` and
+`next.coverage_queue`, and block `finish --status completed` while coverage
+entries exist. `check` returns `coverage_warnings` for missing evidence or
+reasons. See [coverage](coverage.md).
+
+## Render an agent brief
+
+```bash
+bug-bounty --run RUN brief --role coverage --max-hypotheses 5
+bug-bounty --run RUN brief --role execution --hypothesis H-0001 \
+  --owner exec-1 --resource account-A
+```
+
+The output is a ready-to-pass brief for the host's subagent/delegation tool. It
+includes the recorded scope, objective, remaining budget, role boundaries, and
+the exact helper commands. It reads run state; it does not contact the target.
+The templates in [agent roles](agent-roles.md) are the contract; the command
+fills them with current run data.
 
 ## Reproduce independently
 

@@ -37,6 +37,9 @@ def register(sub):
     for key in ("id", "owner", "report", "impact", "attacker-path", "business-intent", "limits", "note"):
         s.add_argument("--" + key, required=True)
     s.add_argument("--verdict", choices=("pass", "rejected", "needs-evidence"), required=True)
+    s.add_argument("--measured-impact", help="quantified attacker outcome with its denominator; required for pass")
+    s.add_argument("--proof-basis", choices=("executed-live", "executed-lab", "static-analysis-unexecuted"),
+                   help="how the proof was obtained; required for pass and must be executed")
     s.add_argument("--evidence", action="append", default=[])
     s = sub.add_parser("dedupe-packet", help="freeze a same-target report comparison manifest")
     for key in ("id", "owner"):
@@ -158,7 +161,13 @@ def handle(a, run, state, g):
             errors.append("investigation claim must be released")
         if any(row["status"] != "cleaned" for row in state["resources"].values()):
             errors.append("registered resource cleanup incomplete")
-        return {"ready": not errors, "issues": errors,
+        warnings = []
+        if gate and not gate.get("measured_impact"):
+            warnings.append("current triage predates measured impact; re-triage before submission")
+        if gate and not gate.get("proof_basis"):
+            warnings.append("current triage predates proof basis; re-triage before submission")
+        return {"ready": not errors, "issues": errors, "warnings": warnings,
+                "coverage": g.coverage_summary(state),
                 "note": "Checks recorded evidence and supplied review decisions; does not submit or certify technical judgment."}, 1 if errors else 0
 
     g.require(not g.integrity(run, state), "evidence integrity failed")
@@ -204,11 +213,19 @@ def handle(a, run, state, g):
             r = review(state, a.id, g)
             g.require(r and r["verdict"] == "reproduced", "passing triage requires current independent reproduction")
             g.require(a.evidence, "passing triage requires evidence for the assessed attacker path and impact")
+            g.require(a.measured_impact, "passing triage requires --measured-impact with a denominator or concrete outcome")
+            g.require(a.proof_basis, "passing triage requires --proof-basis")
+            g.require(a.proof_basis != "static-analysis-unexecuted",
+                      "passing triage requires an executed proof, not an unexecuted static claim")
         row = {k: g.safe_text(getattr(a, k)) for k in
                ("impact", "attacker_path", "business_intent", "limits", "note")}
+        if a.measured_impact:
+            row["measured_impact"] = g.safe_text(a.measured_impact)
+        if a.proof_basis:
+            row["proof_basis"] = a.proof_basis
         row.update(hypothesis=a.id, owner=owner, verdict=a.verdict, at=g.stamp(),
                    proof=proof(state, a.id, g), report=g.evidence(run, [a.report])[0], evidence=g.evidence(run, a.evidence),
-                   decision_id="T-" + uuid.uuid4().hex[:12])
+                   coverage=g.coverage_summary(state), decision_id="T-" + uuid.uuid4().hex[:12])
         w["triage"].append(row)
         g.event(state, "triage_decision", owner, row)
         return row, 0

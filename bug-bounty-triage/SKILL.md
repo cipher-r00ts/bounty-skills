@@ -23,6 +23,18 @@ plausible alternative explanations. Investigate whether behavior is intended
 using relevant documented behavior or observed product expectations; do not infer
 a security boundary solely from a suggestive interface label.
 
+Check the measured impact: a number with its denominator or a concrete
+demonstrated outcome, not an adjective. Check the proof basis: executed-live,
+executed-lab, or static-analysis-unexecuted. A passing decision requires an
+executed basis; static-only analysis remains a candidate. Read the current
+coverage summary and confirm that any "tested" or "clean" statement in the
+report matches the ledger. A `not_tested` cell is a gap, not a clean result.
+
+If the report uses lead language (candidate, potential, maybe, could, worth
+investigating, needs validation) or leaves the core claim conditional, the
+verdict is `needs-evidence`, not pass. A passing report states one demonstrated
+consequence and the control that rules out the benign explanation.
+
 Keep this review focused on the report's existing claim. Perform only authorized
 bounded checks needed to resolve its prerequisites, reproducibility, or accuracy.
 Record new unrelated ideas for a later investigation rather than turning triage
@@ -34,6 +46,8 @@ Have the report owner reconcile corrections before recording the final gate:
 ```bash
 bug-bounty --run RUN triage --id H-ID --owner TRIAGER --report report.md \
   --verdict pass --impact 'Demonstrated attacker consequence' \
+  --measured-impact '3 of 20 payload variants returned other-tenant rows; 17 rejected' \
+  --proof-basis executed-live \
   --attacker-path 'Starting capability and supported prerequisite chain' \
   --business-intent 'Evidence-based intended-behavior assessment' \
   --limits 'Actual constraints and unresolved nonessential questions' \

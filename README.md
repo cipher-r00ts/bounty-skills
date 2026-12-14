@@ -3,8 +3,8 @@
 A set of OpenCode skills for web application and bug bounty recon: subdomain
 enumeration, HTTP triage, host and domain recon, portal testing, JavaScript
 acquisition and analysis, historical JS diffing, account registration, Caido
-workflows, hypothesis-driven hunting with evidence and verification, and
-completion discipline.
+workflows, hypothesis-driven hunting with evidence and verification, exploit
+chaining to higher-severity impact, and completion discipline.
 
 Extracted from a private hunting setup so other hunters can use the same
 pipeline. Each skill is a directory with a `SKILL.md` frontmatter file plus its
@@ -51,8 +51,11 @@ Restart OpenCode after installing so it rescans skill directories.
 
 | Skill | Purpose |
 |---|---|
-| `bug-bounty` | Coordinator: hypothesis memory, evidence, resume packets, independent reproduction |
+| `bug-bounty` | Coordinator: coverage ledger, hypothesis memory, evidence, resume packets, independent reproduction |
+| `bug-bounty-kickoff` | Turn a target prompt into one testable hypothesis; lint audit/recon/payload prompts before testing |
 | `bug-class` | Router from an observed behavior to the matching class skill |
+| `bug-chain` | Chain router: terminal impact, gadget ledger, severity and evidence gates |
+| `bug-chain-*` | Terminal-impact chains: ATO, privilege, data, RCE, infrastructure, financial, browser |
 | `bug-bounty-map` | Map actors, workflows, trust boundaries, and observed behavior into hypotheses |
 | `bug-bounty-walk` | Discover hypotheses through real browser workflows and captured traffic |
 | `bug-bounty-investigate` | Controlled tests for one concrete hypothesis; Medium+ focus |
@@ -105,15 +108,51 @@ and the shared class method:
 at `bug-class/references/class-method.md`; it carries the shared evidence,
 closure, and corpus gates.
 
+### Chain skills
+
+Chaining is a separate layer. Use it after a class skill has proven a primitive
+and the current impact is Medium or higher, or when a Low primitive may supply a
+necessary capability for a stronger outcome. `bug-chain` routes to one
+terminal-impact skill; each family skill still requires the matching
+`bug-class-*` skill before testing its next primitive.
+
+| Skill | Terminal impact |
+|---|---|
+| `bug-chain` | Router and method: capability → gadget → pivot → impact, gadget ledger, severity and evidence gates |
+| `bug-chain-account-takeover` | Another principal's account, session, email, password, or MFA |
+| `bug-chain-privilege-escalation` | Role, tenant, admin, billing, or control-plane capability |
+| `bug-chain-data-exfiltration` | Sensitive or mass data the attacker should not read |
+| `bug-chain-code-execution` | Command or code execution on a server |
+| `bug-chain-infrastructure` | Cloud credentials, metadata, or an internal service |
+| `bug-chain-financial-impact` | Money, entitlement, credits, refunds, or value transfer |
+| `bug-chain-browser-takeover` | Script execution or data access on a shared browser origin |
+
+The shared method is in `bug-chain/references/chain-method.md`; the pattern
+catalog is in `bug-chain/references/chain-catalog.md`. Chaining does not replace
+class testing: load `bug-chain` first, then the family skill, then the
+`bug-class-*` skill for the next primitive. The helper still requires one
+`--class-skill` ID per hypothesis; use the class of the next primitive and
+reclassify as the chain moves.
+
 ## Using the bug-bounty group
 
 The `bug-bounty*` skills are a coordinated set, not independent prompts.
 `bug-bounty` is the entry point and routes work to the focused skills, which in
 turn call the recon, JavaScript, Caido, and registration skills for execution.
 The `bug-class*` skills are the class layer used by `bug-bounty-investigate`;
-keep them installed with the group. Install the whole repo rather than a single
+keep them installed with the group. The `bug-chain*` skills are the composition
+layer: they take a proven primitive and route to a terminal-impact skill, while
+still requiring the matching `bug-class-*` skill before each new primitive is
+tested. Install the whole repo rather than a single
 `bug-bounty` folder, and keep the group together when copying it into another
 project.
+
+Target runs use two execution roles: a **coverage agent** that maps the surface,
+maintains the coverage ledger, and proposes hypotheses; and an **execution
+agent** that claims exactly one hypothesis, tests it, and writes back. The
+coordinator owns scope, budget, and selection. Contracts and spawn briefs are in
+`bug-bounty/references/agent-roles.md`; the cell model is in
+`bug-bounty/references/coverage.md`.
 
 `bug-bounty/scripts/install.py` can symlink the group into OpenCode, Codex, and
 `~/.local/bin`:

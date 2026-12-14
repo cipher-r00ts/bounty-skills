@@ -1,6 +1,7 @@
 ---
 name: bug-class-injection-smuggling
 description: >
+  Load before the first target request for an injection/smuggling hypothesis.
   Test and report parser-boundary injection: HTTP request smuggling, header injection, SSTI, XXE, deserialization, NoSQL/LDAP, and cache poisoning. Use when input crosses an interpreter or proxy boundary.
 ---
 

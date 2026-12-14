@@ -1,6 +1,7 @@
 ---
 name: bug-class-authentication
 description: >
+  Load before the first target request for an authentication hypothesis.
   Test and report authentication bypass: login, password reset, MFA, session, OAuth/OIDC, JWT, SSO, and account-linking flaws. Use when an attacker can take over or bypass an identity flow.
 ---
 

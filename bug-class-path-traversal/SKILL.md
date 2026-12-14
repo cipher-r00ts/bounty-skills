@@ -1,6 +1,7 @@
 ---
 name: bug-class-path-traversal
 description: >
+  Load before the first target request for a path traversal hypothesis.
   Test and report path traversal and local file read/write: download/export endpoints, archive extraction, template includes, and encoded traversal. Use when a path escapes its intended root.
 ---
 

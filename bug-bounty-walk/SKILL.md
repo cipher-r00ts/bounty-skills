@@ -35,7 +35,9 @@ bug-bounty --run RUN walk --flow 'Product action and identity context' \
 
 Omit `--hypothesis` when the observation yields no concrete test question. Use
 `--status blocked` and describe the exact access/tool/environment gap when the
-flow cannot be exercised. An unvisited or blocked flow is not clean coverage.
+flow cannot be exercised. An unvisited or blocked flow is not clean coverage:
+record its surface x risk class with `coverage` as `not_tested` or
+`needs_follow_up`, not `no_issue_found`.
 
 When delegation is authorized, hand independent work a bounded question,
 selected references, safe evidence, exact artifact ownership, and stop conditions.

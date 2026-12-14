@@ -45,7 +45,20 @@ class InvestigationTest(unittest.TestCase):
         return self.call("add", "--owner", "finder", "--question", "Can A cross an object boundary?",
                          "--basis", "Observed owned references", "--prerequisites", "Two owned accounts",
                          "--test", "Change one owned reference", "--supports", "Other object returned",
-                         "--refutes", "Ownership enforced")["id"]
+                         "--refutes", "Ownership enforced", "--class-skill", "bug-class-idor")["id"]
+
+    def test_new_run_requires_a_class_skill(self):
+        error = self.call("add", "--owner", "finder", "--question", "Can A cross an object boundary?",
+                          "--basis", "Observed owned references", "--prerequisites", "Two owned accounts",
+                          "--test", "Change one owned reference", "--supports", "Other object returned",
+                          "--refutes", "Ownership enforced", code=2)
+        self.assertIn("classify first", error["message"])
+
+    def test_classify_sets_the_class_skill(self):
+        identifier = self.add()
+        self.call("classify", "--id", identifier, "--owner", "finder",
+                  "--class-skill", "bug-class-access-control")
+        self.assertEqual(self.state()["hypotheses"][identifier]["class_skill"], "bug-class-access-control")
 
     def claim(self, identifier, owner="finder", resource="account-A", code=0):
         return self.call("claim", "--id", identifier, "--owner", owner, "--resource", resource, code=code)
@@ -230,7 +243,7 @@ class InvestigationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "growth limit"):
             execute("add", "--owner", "finder", "--question", "q" * 200, "--basis", "Observed fixture",
                     "--prerequisites", "Owned fixture", "--test", "Compare fixtures", "--supports", "Effect",
-                    "--refutes", "Control enforced")
+                    "--refutes", "Control enforced", "--class-skill", "bug-class-idor")
         self.assertEqual(self.state()["hypotheses"], {})
         execute("resource", "clean", "--name", "fixture", "--owner", "finder", "--note", "Confirmed stopped",
                 "--evidence", str(self.fresh))
@@ -282,6 +295,76 @@ class InvestigationTest(unittest.TestCase):
         self.review(self.packet(identifier))
         self.assertEqual(self.call("next")["queue"][0]["action"], "final_triage")
 
+    def test_coverage_ledger_tracks_gaps_and_blocks_completion(self):
+        identifier = self.add()
+        self.claim(identifier)
+        self.attempt(identifier, outcome="refuted")
+        self.call("release", "--id", identifier, "--owner", "finder", "--note", "Closed with control")
+        first = self.call("coverage", "--surface", "https://demo.test/rest/files/{id}",
+                          "--risk-area", "IDOR", "--outcome", "not_tested",
+                          "--owner", "coverage-agent",
+                          "--note", "Known object route from the SPA map; no test yet")
+        self.assertEqual(first["id"], "COV-0001")
+        self.assertEqual(self.call("context")["coverage"]["gaps"], 1)
+        self.assertEqual(self.call("next")["coverage_queue"][0]["action"], "map_and_test")
+        self.call("check", code=1)
+        self.call("finish", "--owner", "controller", "--status", "completed",
+                  "--note", "Not covered", code=2)
+
+        self.call("coverage", "--surface", "https://demo.test/rest/files/{id}",
+                  "--risk-area", "idor", "--outcome", "no_issue_found",
+                  "--owner", "exec-agent", "--hypothesis", identifier,
+                  "--note", "A vs B on an owned file: consistent 403/404",
+                  "--evidence", self.capture)
+        summary = self.call("context")["coverage"]
+        self.assertEqual(summary["entries"], 2)
+        self.assertEqual(summary["cells"], 1)
+        self.assertEqual(summary["gaps"], 0)
+        self.assertTrue(self.call("check")["complete"])
+        self.call("finish", "--owner", "controller", "--status", "completed",
+                  "--note", "Coverage resolved")
+
+    def test_coverage_requires_evidence_reason_and_supported_report(self):
+        self.call("coverage", "--surface", "https://demo.test/a", "--risk-area", "ssrf",
+                  "--outcome", "no_issue_found", "--owner", "coverage-agent", code=2)
+        self.call("coverage", "--surface", "https://demo.test/a", "--risk-area", "ssrf",
+                  "--outcome", "ruled_out", "--owner", "coverage-agent", code=2)
+        self.call("coverage", "--surface", "https://demo.test/a", "--risk-area", "ssrf",
+                  "--outcome", "reported", "--owner", "coverage-agent", code=2)
+        identifier = self.add()
+        self.call("coverage", "--surface", "https://demo.test/a", "--risk-area", "ssrf",
+                  "--outcome", "reported", "--owner", "finder", "--hypothesis", identifier, code=2)
+
+        supported = self.supported()
+        self.call("release", "--id", supported, "--owner", "finder", "--note", "Stopped")
+        self.call("coverage", "--surface", "https://demo.test/a", "--risk-area", "ssrf",
+                  "--outcome", "reported", "--owner", "finder", "--hypothesis", supported)
+        self.call("coverage", "--surface", "https://demo.test/a", "--risk-area", "ssrf",
+                  "--outcome", "not_applicable", "--owner", "coverage-agent",
+                  "--note", "No URL fetch exists on this surface")
+
+    def test_agent_briefs_render_from_run_state(self):
+        identifier = self.add()
+        coverage = self.call("brief", "--role", "coverage")
+        self.assertIn("coverage agent", coverage["brief"])
+        self.assertIn(self.run.name, coverage["brief"])
+        self.assertTrue(coverage["map_path"].endswith("attack-surface.md"))
+        execution = self.call("brief", "--role", "execution", "--hypothesis", identifier,
+                              "--owner", "exec-1", "--resource", "account-A")
+        self.assertIn(identifier, execution["brief"])
+        self.assertIn("account-A", execution["brief"])
+        self.call("brief", "--role", "execution", code=2)
+
+    def test_coverage_for_claimed_hypothesis_requires_owner(self):
+        identifier = self.supported()
+        self.call("coverage", "--surface", "https://demo.test/b", "--risk-area", "idor",
+                  "--outcome", "needs_follow_up", "--owner", "other-worker",
+                  "--hypothesis", identifier, "--note", "Follow up with a second account", code=2)
+        self.call("coverage", "--surface", "https://demo.test/b", "--risk-area", "idor",
+                  "--outcome", "needs_follow_up", "--owner", "finder",
+                  "--hypothesis", identifier, "--note", "Follow up with a second account")
+        self.assertEqual(self.call("next")["coverage_queue"][0]["action"], "follow_up")
+
     def test_claim_renewal_cannot_drop_mutation_resource(self):
         identifier = self.add()
         self.claim(identifier)
@@ -301,6 +384,9 @@ class InvestigationTest(unittest.TestCase):
         for _ in range(2):
             result = subprocess.run(args, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
+        for directory in destinations[:2]:
+            self.assertTrue((directory / "bug-class-idor").is_symlink())
+            self.assertTrue((directory / "bug-class-xss").is_symlink())
         command = destinations[2] / "bug-bounty"
         command.unlink()
         command.write_text("unrelated existing command")

@@ -10,10 +10,24 @@ Construct a plausible alternative explanation: authorized ownership, intended
 public data, stale sessions, proxy/cache artifacts, environment restrictions,
 client-side-only changes, or a prerequisite the attacker cannot obtain.
 
-Test the explanation with the smallest relevant control. Verify the control is
-on this actual path, runs before the sensitive effect, and covers the identity
-and method used. A safe sibling route, familiar library name, WAF page, 403,
-missing credentials, or setup failure alone does not establish safety.
+Argue the opposite case along five axes:
+
+1. **Reachability** — can a real attacker actually get to the path?
+2. **Preconditions** — does exploitation need an unrealistic starting position
+   or a value the attacker cannot obtain?
+3. **Downstream controls** — does something between the trigger and the goal
+   block the claimed impact?
+4. **Scope** — is the affected asset inside the authorized scope and the
+   program's rules?
+5. **Simpler explanation** — is there a benign reason for the observation?
+
+For each axis, name the evidence that would settle it. A control that is not on
+this actual path, does not run before the sensitive effect, or does not cover
+the identity and method used does not settle anything.
+
+Test the explanation with the smallest relevant control. A safe sibling route,
+familiar library name, WAF page, 403, missing credentials, or setup failure
+alone does not establish safety.
 
 For a refutation, name the control or contradictory observation, where it was
 seen, and how the baseline establishes the test was meaningful. For a supported

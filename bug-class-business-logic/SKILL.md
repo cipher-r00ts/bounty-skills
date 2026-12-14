@@ -1,6 +1,7 @@
 ---
 name: bug-class-business-logic
 description: >
+  Load before the first target request for a business logic hypothesis.
   Test and report business logic flaws: price/quantity abuse, coupons, refunds, approvals, quotas, trials, and workflow bypasses. Use when the application's intended rules can be abused for value or privilege.
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: bug-class-access-control
 description: >
+  Load before the first target request for an access control hypothesis.
   Test and report broken access control: role, function, tenant, and field-level authorization, admin routes, and mass assignment. Use when a principal can perform an action outside their role.
 ---
 

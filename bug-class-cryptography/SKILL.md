@@ -1,6 +1,7 @@
 ---
 name: bug-class-cryptography
 description: >
+  Load before the first target request for a cryptography hypothesis.
   Test and report cryptographic flaws: weak tokens, padding oracles, ECB, weak randomness, JWT key handling, TLS, and password-reset token construction. Use when a primitive can be decrypted or forged.
 ---
 

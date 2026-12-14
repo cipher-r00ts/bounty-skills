@@ -27,12 +27,15 @@ class WorkflowTest(unittest.TestCase):
     def reproduce(self, identifier):
         self.review(self.packet(identifier))
 
-    def triage(self, identifier, report, owner="triager", verdict="pass", code=0):
+    def triage(self, identifier, report, owner="triager", verdict="pass", code=0,
+               measured_impact="2 of 2 controlled requests returned the other owned object",
+               proof_basis="executed-lab"):
         return self.call("triage", "--id", identifier, "--owner", owner, "--report", report,
                          "--verdict", verdict, "--impact", "Observed cross-owned boundary effect",
                          "--attacker-path", "Attacker-owned account obtains reference from permitted listing",
                          "--business-intent", "Documented owner-only policy compared with observed flow",
                          "--limits", "Local synthetic fixture only", "--note", "Exact existing claim evaluated",
+                         "--measured-impact", measured_impact, "--proof-basis", proof_basis,
                          "--evidence", self.fresh, code=code)
 
     def dedupe_packet(self, identifier, candidates=()):
@@ -133,6 +136,17 @@ class WorkflowTest(unittest.TestCase):
         self.reproduce(identifier)
         self.triage(identifier, report, code=2)
         self.triage(identifier, report, verdict="needs-evidence")
+
+    def test_triage_pass_requires_measured_impact_and_executed_proof(self):
+        identifier = self.supported()
+        self.reproduce(identifier)
+        report = self.report()
+        self.triage(identifier, report, measured_impact="", code=2)
+        self.triage(identifier, report, proof_basis="static-analysis-unexecuted", code=2)
+        row = self.triage(identifier, report)
+        self.assertEqual(row["measured_impact"],
+                         "2 of 2 controlled requests returned the other owned object")
+        self.assertEqual(row["proof_basis"], "executed-lab")
 
     def test_report_edits_and_later_objections_invalidate_readiness(self):
         identifier = self.supported()

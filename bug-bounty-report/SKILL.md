@@ -11,6 +11,11 @@ only in private chain-gadget notes or as a proven component of a stronger report
 never describe a hypothetical chain as demonstrated impact. See the shared
 [severity policy](../bug-bounty/references/severity-policy.md).
 
+A report is a demonstrated finding, not a lead. Do not use candidate, potential,
+maybe, could, worth investigating, or needs validation in a report body. If the
+claim is not demonstrated, write a lead note and keep it out of the report
+funnel.
+
 ## Knowledge base
 
 Read these before drafting; apply the cited hook IDs, not just the prose:
@@ -19,6 +24,7 @@ Read these before drafting; apply the cited hook IDs, not just the prose:
 - `$KNOWLEDGE_BASE/wiki/techniques/closure-and-verification.md` — fresh-context verification and terminal verdicts (`HOOK-CLOSE-*`).
 - `$KNOWLEDGE_BASE/wiki/hackbot/artifact-model.md` — Finding vs Gadget vs Lead and the operator boundary (`HOOK-ART-*`).
 - `$KNOWLEDGE_BASE/wiki/hackbot/secrets-and-privacy.md` — redaction and secret handling (`HOOK-SEC-*`).
+- `$KNOWLEDGE_BASE/wiki/syntheses/rejection-taxonomy.md` — the class-level closure patterns the report must answer (`HOOK-CORPUS-*`).
 
 The vault is mounted at `$KNOWLEDGE_BASE`; if that variable is unset, use
 `~/knowledge-base`. The exact page/hook mapping and reviewed revision are in
@@ -37,6 +43,25 @@ counterevidence/limits, independent verification status, and restoration steps.
 Use exact redacted request references or runnable commands with credentials
 resolved privately at execution time. Do not embed live credentials in commands,
 reports, logs, or screenshots.
+
+State the measured impact as a number with its denominator (for example, "3 of
+20 payload variants returned other-tenant rows; 17 rejected") and the proof
+basis: executed-live, executed-lab, or static-analysis-unexecuted. A claim
+without a measurement is not evidence. When no number is obtainable, state what was
+attempted and why it was not measurable. The PoC must demonstrate the attacker's
+goal end to end, not merely that a vulnerable pattern or code path exists.
+Passing triage requires an executed proof basis; static-only analysis remains a
+candidate.
+
+State what you tried to disprove and the control that failed to disprove it. A
+report that does not name its strongest counterevidence is not ready. Before
+drafting, check the closest rejection pattern for the class in the KB's
+rejection taxonomy and answer that specific triager argument in the report.
+
+Report the coverage denominator: which surface x risk-class cells were examined,
+which produced a controlled negative with evidence, and which remain
+`not_tested` or `needs_follow_up`. Do not describe an unexamined surface as clean
+and do not claim exhaustive coverage from a partial matrix.
 
 Keep raw captures and failed test history in private evidence; link a small
 representative proof. Verify attachment existence and hashes before handoff.
